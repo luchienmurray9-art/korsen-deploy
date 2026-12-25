@@ -4,24 +4,25 @@
   var CONTACT = "hello@korsen.co.za";
 
   var LOTS = {
-    navel: {
-      id: "navel",
-      tab: "Lot A · Navels",
-      commodity: "Citrus · Navel oranges",
+    grapefruit: {
+      id: "grapefruit",
+      tab: "Lot A · Grapefruit",
+      commodity: "Citrus · Star Ruby grapefruit",
       puc: "D1842",
       packhouse: "PHC WC-18",
       lab: "Hearshaw & Kinnes",
       coa: "HK-2026-18421",
       marketHint: "Intended: EU supermarket programme",
       residues: [
-        { active: "Carbendazim", result: "0.05", unit: "mg/kg", note: "EU 2027 MRL 0.01" },
-        { active: "Imazalil", result: "1.40", unit: "mg/kg", note: "EU MRL 4.0" },
+        { active: "Triclopyr", result: "0.04", unit: "mg/kg", note: "EU grapefruit MRL 0.10 to 5 Jan 2027 · 0.01 from 6 Jan 2027" },
+        { active: "Imazalil", result: "1.40", unit: "mg/kg", note: "EU grapefruit MRL 4.0" },
         { active: "Pyrimethanil", result: "0.42", unit: "mg/kg", note: "EU MRL 8.0" }
       ],
       matrix: [
-        { name: "EU legal (to 28 Jan 2027)", status: "pass" },
-        { name: "EU legal (from 29 Jan 2027)", status: "fail" },
+        { name: "EU legal (to 5 Jan 2027)", status: "pass" },
+        { name: "EU legal (from 6 Jan 2027)", status: "fail" },
         { name: "Great Britain", status: "pass" },
+        { name: "Canada", status: "pass" },
         { name: "United States", status: "pass" },
         { name: "China", status: "pass" },
         { name: "UAE / Middle East", status: "pass" },
@@ -32,8 +33,8 @@
       ],
       hold: true,
       holdTitle: "Paltrack hold · EU-bound pallets",
-      holdBody: "Carbendazim 0.05 mg/kg fails EU Reg 2026/1546 from 29 January 2027 (0.01 mg/kg). Hold EU supermarket lots before container loading.",
-      reroute: "Compliant alternative destinations ranked: Great Britain, UAE / Middle East, China, United States."
+      holdBody: "Triclopyr 0.04 mg/kg is inside the EU grapefruit MRL of 0.10 mg/kg until 5 January 2027 and fails EU Reg 2026/1314 from 6 January 2027 (0.01 mg/kg). Hold EU supermarket lots before container loading.",
+      reroute: "Compliant alternative destinations ranked: Great Britain, Canada, UAE / Middle East, China, United States."
     },
     mandarin: {
       id: "mandarin",
@@ -45,7 +46,7 @@
       coa: "EF-ZA-99214",
       marketHint: "Intended: Aldi EU programme",
       residues: [
-        { active: "Imazalil", result: "2.50", unit: "mg/kg", note: "EU MRL 4.0 · Aldi cap 2.0" },
+        { active: "Imazalil", result: "2.80", unit: "mg/kg", note: "EU mandarin MRL 5.0 · Aldi cap 2.50 · Lidl cap 1.67" },
         { active: "Pyrimethanil", result: "1.10", unit: "mg/kg", note: "EU MRL 8.0" },
         { active: "Fludioxonil", result: "0.80", unit: "mg/kg", note: "EU MRL 10" }
       ],
@@ -56,15 +57,15 @@
         { name: "China", status: "pass" },
         { name: "UAE / Middle East", status: "pass" },
         { name: "Aldi EU 50% MRL cap", status: "fail" },
-        { name: "Lidl EU secondary spec", status: "pass" },
+        { name: "Lidl EU 33.3% MRL cap", status: "fail" },
         { name: "Tesco GB secondary spec", status: "pass" },
         { name: "Edeka secondary spec", status: "fail" },
         { name: "Sainsbury's spec", status: "pass" }
       ],
       hold: true,
-      holdTitle: "Paltrack hold · Aldi / Edeka programmes",
-      holdBody: "Imazalil 2.50 mg/kg is inside the legal EU MRL of 4.0 mg/kg and outside Aldi EU's 50% cap (2.0 mg/kg). Legal clearance is not buyer clearance.",
-      reroute: "Keep fruit moving on Lidl, Tesco GB, GB wholesale, UAE, China, or US programmes that accept 2.50 mg/kg imazalil."
+      holdTitle: "Paltrack hold · Aldi / Lidl / Edeka programmes",
+      holdBody: "Imazalil 2.80 mg/kg is inside the legal EU MRL of 5.0 mg/kg for soft citrus / mandarins and outside Aldi EU's 50% cap (2.50 mg/kg) and Lidl EU's 33.3% cap (1.67 mg/kg). Legal clearance is not buyer clearance.",
+      reroute: "Keep fruit moving on Tesco GB, Sainsbury's, GB wholesale, UAE / Middle East, China, or US programmes that accept 2.80 mg/kg imazalil."
     },
     grape: {
       id: "grape",
@@ -99,7 +100,7 @@
     }
   };
 
-  var currentLot = "navel";
+  var currentLot = "grapefruit";
   var modalMode = "risk";
   var lastFocus = null;
 
@@ -187,10 +188,12 @@
 
   function openModal(mode) {
     lastFocus = document.activeElement;
+    $("intake-form").reset();
     setModalCopy(mode);
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    $("intake-form").scrollTop = 0;
     $("intake-name").focus({ preventScroll: true });
   }
 
@@ -331,5 +334,5 @@
   $("copy-brief").addEventListener("click", copyBrief);
   $("prepare-brief").addEventListener("click", prepareBrief);
 
-  renderLot("navel");
+  renderLot("grapefruit");
 })();
