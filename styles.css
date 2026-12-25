@@ -633,6 +633,60 @@ th {
   text-transform: uppercase;
 }
 
+.buy-ladder {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.buy-ladder h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.buy-ladder p {
+  margin: 0;
+  color: var(--slate);
+}
+
+.pilot-card {
+  margin-bottom: 16px;
+}
+
+.pilot-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+
+.pilot-credit {
+  margin: 0 0 18px;
+  color: #d5e0db;
+  font-size: 0.92rem;
+}
+
+.pilot-card ul {
+  margin: 0;
+}
+
+.roi-panel {
+  margin-top: 16px;
+}
+
+.roi-panel h3 {
+  margin: 0 0 8px;
+}
+
+.roi-panel p {
+  margin: 0;
+  color: var(--slate);
+}
+
 .price-grid {
   grid-template-columns: repeat(3, 1fr);
   align-items: stretch;
@@ -666,6 +720,10 @@ th {
   font-family: Fraunces, Georgia, serif;
   font-size: 2rem;
   letter-spacing: -0.03em;
+}
+
+.pilot-card .price {
+  font-size: 2.4rem;
 }
 
 .price-sub {
@@ -867,7 +925,9 @@ textarea {
   .cap-grid,
   .price-grid,
   .steps,
-  .walkthrough-grid {
+  .walkthrough-grid,
+  .buy-ladder,
+  .pilot-layout {
     grid-template-columns: 1fr;
   }
 
@@ -907,7 +967,8 @@ textarea {
   }
 
   .hero-actions .btn,
-  .closing .btn {
+  .closing .btn,
+  .pilot-offer .btn {
     width: 100%;
   }
 

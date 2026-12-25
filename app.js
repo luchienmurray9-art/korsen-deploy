@@ -101,7 +101,10 @@
   };
 
   var currentLot = "grapefruit";
+  var modalMode = "risk";
   var lastFocus = null;
+  var PILOT_NOTES =
+    "Requesting the 90-Day Packhouse Pilot (R50,000 once-off for 90 days). Scope: 1 packhouse, up to 15 grower PUCs, up to 50 lots. Please confirm start date and the Day-75 Rands Protected ROI Scorecard.";
 
   function $(id) {
     return document.getElementById(id);
@@ -171,19 +174,31 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function setModalCopy() {
-    $("modal-title").textContent = "Free 2027 MRL Risk Check";
-    $("modal-lede").textContent =
-      "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix within 24 hours. This form prepares an email — nothing is stored on this site.";
-    $("field-intent").value = "2027 MRL Risk Check";
+  function setModalCopy(mode) {
+    modalMode = mode === "pilot" ? "pilot" : "risk";
+    var pilot = modalMode === "pilot";
+    $("modal-title").textContent = pilot
+      ? "R50K 90-Day Packhouse Pilot"
+      : "Free 2027 MRL Risk Check";
+    $("modal-lede").textContent = pilot
+      ? "The R50,000 once-off pilot covers 1 packhouse, up to 15 grower PUCs, and up to 50 lots for 90 days. It is 100% credited toward your annual plan if you convert within 90 days. This form prepares an email — nothing is stored on this site."
+      : "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
+    $("field-intent").value = pilot ? "R50K 90-Day Pilot" : "2027 MRL Risk Check";
+    $("intake-role").placeholder = pilot
+      ? "MD, CFO, export manager, packhouse GM"
+      : "Export manager, QC, packhouse GM";
+    $("intake-notes").placeholder = pilot
+      ? "Packhouse code, PUC count, labs, Paltrack in use, preferred start date"
+      : "Paltrack in use, labs, number of PUCs, COA count";
+    $("intake-notes").value = pilot ? PILOT_NOTES : "";
     $("brief-box").classList.remove("show");
     $("form-status").textContent = "";
   }
 
-  function openModal() {
+  function openModal(mode) {
     lastFocus = document.activeElement;
     $("intake-form").reset();
-    setModalCopy();
+    setModalCopy(mode);
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -237,7 +252,9 @@
       "Sample lot viewed: " + values.lot,
       "Notes: " + (values.notes || "—"),
       "",
-      "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround)."
+      modalMode === "pilot"
+        ? "Please start the ResidueGate R50K 90-Day Pilot (R50,000 once-off, 100% credited on conversion within 90 days) and schedule the Day-75 Rands Protected ROI Scorecard."
+        : "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround) and return a 1-page ZAR exposure summary."
     ].join("\n");
   }
 
@@ -260,7 +277,11 @@
   function openMail() {
     var prepared = prepareBrief();
     if (!prepared) return;
-    var subject = encodeURIComponent("ResidueGate — " + prepared.values.intent + " — " + prepared.values.org);
+    var subject = encodeURIComponent(
+      modalMode === "pilot"
+        ? "ResidueGate R50K 90-Day Pilot Request"
+        : "ResidueGate — " + prepared.values.intent + " — " + prepared.values.org
+    );
     var body = encodeURIComponent(prepared.brief);
     window.location.href = "mailto:" + CONTACT + "?subject=" + subject + "&body=" + body;
   }
@@ -292,7 +313,7 @@
   document.querySelectorAll("[data-open-modal]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       openNav(false);
-      openModal();
+      openModal(btn.getAttribute("data-open-modal"));
     });
   });
 
