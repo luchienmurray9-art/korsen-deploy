@@ -544,6 +544,13 @@ th {
   color: var(--muted);
 }
 
+.demo-disclaimer {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
 .demo-cta {
   margin-top: 18px;
 }
@@ -720,6 +727,11 @@ th {
   font-family: Fraunces, Georgia, serif;
   font-size: 2rem;
   letter-spacing: -0.03em;
+}
+
+.price-range {
+  font-size: 1.45rem;
+  line-height: 1.2;
 }
 
 .pilot-card .price {

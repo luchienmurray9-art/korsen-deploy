@@ -7,7 +7,7 @@
     grapefruit: {
       id: "grapefruit",
       tab: "Lot A · Grapefruit",
-      commodity: "Citrus · Star Ruby grapefruit",
+      commodity: "Citrus · Star Ruby Grapefruit",
       puc: "D1842",
       packhouse: "PHC WC-18",
       lab: "Hearshaw & Kinnes",
@@ -38,8 +38,8 @@
     },
     mandarin: {
       id: "mandarin",
-      tab: "Lot B · Soft citrus",
-      commodity: "Citrus · Soft citrus / mandarins",
+      tab: "Lot B · Soft Citrus",
+      commodity: "Citrus · Soft Citrus / Mandarins",
       puc: "D2207",
       packhouse: "PHC EC-07",
       lab: "Eurofins",
@@ -69,8 +69,8 @@
     },
     grape: {
       id: "grape",
-      tab: "Lot C · Table grapes",
-      commodity: "Table grapes · Crimson Seedless",
+      tab: "Lot C · Table Grapes",
+      commodity: "Table Grapes · Crimson Seedless",
       puc: "D0911",
       packhouse: "PHC NC-03",
       lab: "Mérieux NutriSciences",
@@ -104,7 +104,7 @@
   var modalMode = "risk";
   var lastFocus = null;
   var PILOT_NOTES =
-    "Requesting the 90-Day Packhouse Pilot (R50,000 once-off for 90 days). Scope: 1 packhouse, up to 15 grower PUCs, up to 50 lots. Please confirm start date and the Day-75 Rands Protected ROI Scorecard.";
+    "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
 
   function $(id) {
     return document.getElementById(id);
@@ -178,12 +178,12 @@
     modalMode = mode === "pilot" ? "pilot" : "risk";
     var pilot = modalMode === "pilot";
     $("modal-title").textContent = pilot
-      ? "R50K 90-Day Packhouse Pilot"
+      ? "R25K 60-Day Founding Pilot"
       : "Free 2027 MRL Risk Check";
     $("modal-lede").textContent = pilot
-      ? "The R50,000 once-off pilot covers 1 packhouse, up to 15 grower PUCs, and up to 50 lots for 90 days. It is 100% credited toward your annual plan if you convert within 90 days. This form prepares an email — nothing is stored on this site."
+      ? "The R25,000 once-off founding pilot covers 1 packhouse, up to 10 grower PUCs, and up to 30 lots for 60 days. The pilot fee is 100% credited toward an annual subscription upon conversion within 60 days. This form prepares an email — nothing is stored on this site."
       : "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
-    $("field-intent").value = pilot ? "R50K 90-Day Pilot" : "2027 MRL Risk Check";
+    $("field-intent").value = pilot ? "R25K 60-Day Founding Pilot" : "2027 MRL Risk Check";
     $("intake-role").placeholder = pilot
       ? "MD, CFO, export manager, packhouse GM"
       : "Export manager, QC, packhouse GM";
@@ -253,7 +253,7 @@
       "Notes: " + (values.notes || "—"),
       "",
       modalMode === "pilot"
-        ? "Please start the ResidueGate R50K 90-Day Pilot (R50,000 once-off, 100% credited on conversion within 90 days) and schedule the Day-75 Rands Protected ROI Scorecard."
+        ? "Please start the ResidueGate R25K 60-Day Founding Pilot (R25,000 once-off, 100% credited on conversion within 60 days) and schedule the Day-45 Rands Protected ROI Scorecard."
         : "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround) and return a 1-page ZAR exposure summary."
     ].join("\n");
   }
@@ -279,7 +279,7 @@
     if (!prepared) return;
     var subject = encodeURIComponent(
       modalMode === "pilot"
-        ? "ResidueGate R50K 90-Day Pilot Request"
+        ? "ResidueGate R25K 60-Day Founding Pilot Request"
         : "ResidueGate — " + prepared.values.intent + " — " + prepared.values.org
     );
     var body = encodeURIComponent(prepared.brief);
