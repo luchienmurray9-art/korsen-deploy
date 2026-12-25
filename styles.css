@@ -729,6 +729,11 @@ th {
   letter-spacing: -0.03em;
 }
 
+.price-range {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
 .pilot-card .price {
   font-size: 2.4rem;
 }
