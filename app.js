@@ -7,7 +7,7 @@
     grapefruit: {
       id: "grapefruit",
       tab: "Lot A · Grapefruit",
-      commodity: "Citrus · Star Ruby grapefruit",
+      commodity: "Citrus · Star Ruby Grapefruit",
       puc: "D1842",
       packhouse: "PHC WC-18",
       lab: "Hearshaw & Kinnes",
@@ -38,8 +38,8 @@
     },
     mandarin: {
       id: "mandarin",
-      tab: "Lot B · Soft citrus",
-      commodity: "Citrus · Soft citrus / mandarins",
+      tab: "Lot B · Soft Citrus",
+      commodity: "Citrus · Soft Citrus / Mandarins",
       puc: "D2207",
       packhouse: "PHC EC-07",
       lab: "Eurofins",
@@ -69,8 +69,8 @@
     },
     grape: {
       id: "grape",
-      tab: "Lot C · Table grapes",
-      commodity: "Table grapes · Crimson Seedless",
+      tab: "Lot C · Table Grapes",
+      commodity: "Table Grapes · Crimson Seedless",
       puc: "D0911",
       packhouse: "PHC NC-03",
       lab: "Mérieux NutriSciences",
