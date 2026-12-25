@@ -690,7 +690,143 @@ th {
 }
 
 .roi-panel p {
+  margin: 0 0 12px;
+  color: var(--slate);
+}
+
+.roi-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.roi-label {
+  display: inline-block;
+  margin: 0 0 14px !important;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn) !important;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.roi-grid div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.roi-grid dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.roi-grid dd {
   margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.log-panel {
+  padding: 8px 8px 4px;
+}
+
+.table-hint {
+  display: none;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.rule-log-table {
+  min-width: 860px;
+}
+
+.rule-log-table td {
+  font-size: 0.88rem;
+  color: var(--slate);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.trust-grid .panel p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+}
+
+.footer-links a {
+  color: var(--botanical);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.modal-legal {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+
+.legal-page .legal-nav {
+  display: flex;
+}
+
+.legal-main {
+  padding: 40px 0 24px;
+}
+
+.legal-wrap {
+  max-width: 760px;
+}
+
+.legal-wrap h1 {
+  margin: 0 0 12px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  letter-spacing: -0.03em;
+}
+
+.legal-meta {
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+
+.legal-wrap section {
+  margin: 0 0 24px;
+}
+
+.legal-wrap h2 {
+  margin: 0 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.legal-wrap p {
+  margin: 0 0 10px;
   color: var(--slate);
 }
 
@@ -960,6 +1096,27 @@ textarea {
     align-items: stretch;
   }
 
+  .legal-page .nav,
+  .legal-page .legal-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .trust-grid,
+  .roi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .table-hint {
+    display: block;
+  }
+
   .nav.open {
     display: flex;
   }
@@ -987,8 +1144,19 @@ textarea {
   .risk-stat,
   .coa-meta,
   .matrix,
-  .form-grid {
+  .form-grid,
+  .roi-grid,
+  .trust-grid {
     grid-template-columns: 1fr;
+  }
+
+  .legal-page .header-inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .legal-page .legal-nav .btn {
+    width: 100%;
   }
 
   .section {

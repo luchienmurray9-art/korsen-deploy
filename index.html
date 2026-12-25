@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ResidueGate by Korsen — EU/UK MRL &amp; supermarket spec clearance for SA packhouses</title>
-  <meta name="description" content="ResidueGate by Korsen clears every ISO 17025 lab COA against live EU, GB, US, China, and Middle East MRLs plus Tesco, Aldi, Lidl, and Edeka secondary specs — and syncs pallet holds to Paltrack.">
+  <title>ResidueGate by Korsen — Flag MRL and supermarket spec risks before loading</title>
+  <meta name="description" content="ResidueGate by Korsen screens ISO 17025 lab COAs against versioned EU/UK MRL rules and contracted supermarket specification sheets, then exports Paltrack-ready pallet-hold CSV files for packhouse import.">
   <link rel="canonical" href="https://korsen.co.za/">
-  <meta property="og:title" content="ResidueGate by Korsen — Never load a container that fails EU/UK MRLs">
-  <meta property="og:description" content="South Africa-first MRL and supermarket secondary-spec clearance for citrus, table grape, pome, and stone-fruit export desks.">
+  <meta property="og:title" content="ResidueGate by Korsen — Flag MRL and supermarket spec risks before the container is sealed">
+  <meta property="og:description" content="Pre-loading compliance risk detection for South African citrus, table grape, pome, and stone-fruit export desks. EU/UK primary screening with secondary-market residue screening.">
   <meta property="og:url" content="https://korsen.co.za/">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0d2e26">
@@ -34,8 +34,9 @@
         <a href="#walkthrough">Walkthrough</a>
         <a href="#demo">Sample lots</a>
         <a href="#capabilities">Capabilities</a>
-        <a href="#onboarding">48-hour setup</a>
+        <a href="#rule-log">Rule log</a>
         <a href="#pricing">Pricing</a>
+        <a href="#trust">Trust</a>
         <a class="btn btn-primary header-cta" href="#walkthrough">Watch Walkthrough</a>
       </nav>
     </div>
@@ -46,22 +47,22 @@
       <div class="wrap hero-grid">
         <div>
           <p class="eyebrow">ResidueGate by Korsen · South Africa-first · citrus, table grapes, pome &amp; stone fruit</p>
-          <h1>Never Load a R2M Container That Fails EU/UK MRLs or Supermarket Specs.</h1>
-          <p class="lede">ResidueGate by Korsen automatically clears every ISO 17025 lab COA against live EU, GB, US, China, and Middle East MRLs plus private supermarket secondary specs (Tesco, Aldi, Lidl, Edeka) — and syncs pallet holds straight to Paltrack.</p>
+          <h1>Flag MRL and Supermarket Spec Risks Before the Container Is Sealed.</h1>
+          <p class="lede">ResidueGate by Korsen parses ISO 17025 lab COAs and screens them against versioned EU/UK MRL rules, contracted supermarket specification rules, and secondary-market residue tables (GB, UAE, China, US). The desk then exports Paltrack-ready pallet-hold CSV files that the packhouse imports into Paltrack. The product is pre-loading compliance risk detection and decision support for the loading desk.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check (20 COAs, 24-Hour Turnaround)</button>
+            <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 20-COA Risk Check (24-Hour Turnaround)</button>
             <a class="btn btn-secondary" href="#walkthrough">Watch Walkthrough</a>
           </div>
           <div class="trust-row" aria-label="Operating context">
             <span class="chip">ISO 17025 COA intake</span>
-            <span class="chip">Paltrack pallet-hold CSV</span>
+            <span class="chip">Paltrack-ready pallet-hold CSVs</span>
             <span class="chip">PhytClean &amp; PPECB eCert packs</span>
-            <span class="chip">EU · GB · US · China · Middle East</span>
+            <span class="chip">EU/UK primary · GB · UAE · China · US</span>
           </div>
         </div>
         <aside class="risk-card" aria-labelledby="catalyst-title">
           <h2 id="catalyst-title">6 January 2027 is a loading-bay deadline.</h2>
-          <p>EU Reg 2026/1314 drops the triclopyr (3,5,6-TPA) MRL from 0.1 mg/kg to 0.01 mg/kg for grapefruit and limes, and to 0.07 mg/kg for other citrus. Triclopyr remains registered for South African citrus with a 120-day PHI. Tesco, Aldi, Lidl, Sainsbury’s, and Edeka keep tightening private caps.</p>
+          <p>Commission Regulation (EU) 2026/1314 sets the triclopyr MRL for grapefruit and limes from 0.10 mg/kg to 0.01 mg/kg, applicable 6 January 2027. Last verified 25 Dec 2026. Triclopyr remains registered for South African citrus with a 120-day PHI. Contracted supermarket caps can sit below the legal MRL.</p>
           <div class="risk-stat">
             <div>
               <strong>0.01 mg/kg</strong>
@@ -69,13 +70,13 @@
             </div>
             <div>
               <strong>R1.5M–R2.5M</strong>
-              <span>Container value at risk at Rotterdam or Felixstowe</span>
+              <span>Typical reefer FOB value exposed at destination</span>
             </div>
           </div>
           <ul>
-            <li>Ethephon EU MRL is already 0.01 mg/kg under EU Reg 2026/215 (19 Aug 2026).</li>
-            <li>The US clothianidin MRL expires 31 December 2026.</li>
-            <li>Legal MRL clearance still fails a 33–70% retailer cap.</li>
+            <li>Ethephon under EU Reg. 2026/215 (applicable 19 August 2026): citrus fruits 0.01* mg/kg; residue definition for fruit is ethephon. Table grapes remain 1 mg/kg.</li>
+            <li>US clothianidin citrus tolerance: 40 CFR § 180.586, 0.07 ppm for fruit, citrus, group 10-10. EPA extended the time-limited tolerance to 31 December 2029 (91 FR 85217, 23 Dec 2026).</li>
+            <li>A result inside the legal MRL can still fail a contracted 33–70% retailer cap.</li>
           </ul>
         </aside>
       </div>
@@ -84,21 +85,21 @@
     <section class="section catalyst" aria-labelledby="why-now">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="why-now">Built for the packhouse desk that still owns the container.</h2>
-          <p>Export managers already receive Hearshaw &amp; Kinnes, Eurofins, and Mérieux PDFs. ResidueGate turns those COAs into a go / hold decision before fruit is staged for the vessel.</p>
+          <h2 id="why-now">Built for the packhouse desk that still owns the loading decision.</h2>
+          <p>Export managers already receive Hearshaw &amp; Kinnes, Eurofins, and Mérieux PDFs. ResidueGate turns those COAs into a go / hold recommendation before fruit is staged for the vessel. Final loading remains with the exporter’s Technical Manager.</p>
         </div>
         <div class="catalyst-grid">
           <article class="panel">
             <h3>Legal MRLs move on a calendar.</h3>
-            <p>From 6 January 2027, triclopyr at 0.04 mg/kg can sit under the current 0.10 mg/kg grapefruit MRL and still fail the EU at 0.01 mg/kg. Ethephon is already at 0.01 mg/kg in the EU under Reg 2026/215 (19 Aug 2026), and the US clothianidin MRL expires 31 December 2026.</p>
+            <p>From 6 January 2027, triclopyr at 0.04 mg/kg can sit under the current 0.10 mg/kg grapefruit MRL and still fail the EU grapefruit MRL of 0.01 mg/kg under Reg. 2026/1314. Ethephon on citrus fruits is already 0.01* mg/kg under Reg. 2026/215. ResidueGate keeps those dated rules versioned so the desk can screen against the rule that will apply on the intended market date.</p>
           </article>
           <article class="panel">
             <h3>Supermarket specs sit below the law.</h3>
-            <p>Aldi, Lidl, Tesco, and Edeka apply private caps, active-ingredient counts, and banned-active lists that static MRL tables never enforce.</p>
+            <p>Lidl, Aldi, Tesco, Albert Heijn, Rewe, and Edeka apply private caps, active-ingredient counts, and banned-active lists. ResidueGate configures and versions those rules from each exporter’s own contracted supermarket specification sheets, and updates them whenever the exporter supplies a revised spec.</p>
           </article>
           <article class="panel">
             <h3>A rejected container is a cash event.</h3>
-            <p>A missed line puts a R1.5M–R2.5M ($85K–$140K) container at risk at Rotterdam or Felixstowe, after packing, cold chain, and freight are already spent.</p>
+            <p>A missed residue or retailer-cap line can put a R1.5M–R2.5M ($85K–$140K) container at risk after packing, cold chain, and freight are already spent. Pre-loading screening gives the desk a chance to hold, retest, or consider another residue-eligible destination before the container is sealed.</p>
           </article>
         </div>
       </div>
@@ -108,7 +109,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="walkthrough-title">How It Works — Walkthrough &amp; Step-by-Step Instructions</h2>
-          <p>Watch the silent product walkthrough, or skim the four desk steps in about 15 seconds. ResidueGate by Korsen turns ISO 17025 lab COAs into Paltrack pallet holds before container loading.</p>
+          <p>Watch the silent product walkthrough, or skim the four desk steps in about 15 seconds. ResidueGate by Korsen turns ISO 17025 lab COAs into Paltrack-ready pallet-hold CSV files that the packhouse imports into Paltrack before container loading.</p>
         </div>
         <div class="walkthrough-grid">
           <figure class="walkthrough-player panel">
@@ -116,34 +117,34 @@
               <source src="walkthrough.mp4" type="video/mp4">
               Your browser cannot play this walkthrough video. Read the four steps beside the player, or email 20 recent lab COAs to hello@korsen.co.za.
             </video>
-            <figcaption>Silent visual walkthrough of the ResidueGate desk: forward a Hearshaw &amp; Kinnes or Eurofins COA, check legal MRLs and supermarket caps, rank alternative markets, then export the Paltrack pallet-hold CSV.</figcaption>
+            <figcaption>Silent visual walkthrough of the ResidueGate desk: forward a Hearshaw &amp; Kinnes or Eurofins COA, screen legal MRLs and contracted supermarket caps, rank residue-eligible alternative markets, then export the Paltrack-ready pallet-hold CSV for packhouse import.</figcaption>
           </figure>
           <ol class="walkthrough-steps">
             <li class="panel">
               <span class="step-time">Step 1</span>
               <h3>Send 20 recent lab COAs</h3>
-              <p>Email 20 recent ISO 17025 COAs to <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a>. Anonymised reports are fine.</p>
+              <p>Email 20 recent ISO 17025 COAs to <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a> for the Free 20-COA Risk Check. Anonymised reports are fine. A mutual NDA is available before you send files.</p>
             </li>
             <li class="panel">
               <span class="step-time">Step 2</span>
               <h3>Legal MRLs and supermarket caps</h3>
-              <p>We run them against CGA/CRI No. 61 legal MRLs and your target supermarket caps.</p>
+              <p>We screen them against current EU/UK MRLs, 2027 EU rule changes where applicable, and the contracted retailer caps you supply.</p>
             </li>
             <li class="panel">
               <span class="step-time">Step 3</span>
               <h3>Review the 2027 Risk Matrix</h3>
-              <p>Review your 2027 Risk Matrix and flagged lots within 24 hours.</p>
+              <p>Review your 2027 Risk Matrix and flagged lots within 24 hours. The Free 20-COA Risk Check is a screening report for the desk, not a statutory clearance.</p>
             </li>
             <li class="panel">
               <span class="step-time">Step 4</span>
-              <h3>Export Paltrack pallet-hold CSVs</h3>
-              <p>Export Paltrack pallet-hold CSVs on live intake once onboarded.</p>
+              <h3>Export Paltrack-ready pallet-hold CSVs</h3>
+              <p>Once onboarded, ResidueGate exports Paltrack-ready pallet-hold CSV files that the packhouse imports into Paltrack.</p>
             </li>
           </ol>
         </div>
-        <p class="walkthrough-summary" id="walkthrough-summary">The walkthrough is silent and captioned on screen. Step 1 shows a Hearshaw &amp; Kinnes PDF and Eurofins CSV arriving in the desk inbox and parsing into actives and mg/kg values. Step 2 shows Lot A Star Ruby grapefruit with triclopyr 0.04 mg/kg failing the EU Reg 2026/1314 grapefruit MRL of 0.01 mg/kg from 6 January 2027, and Lot B soft citrus with imazalil 2.80 mg/kg passing the legal EU MRL of 5.0 mg/kg while failing Aldi EU 50% at 2.50 mg/kg and Lidl EU 33.3% at 1.67 mg/kg. Step 3 ranks Great Britain, UAE / Middle East, China, and the United States so fruit keeps moving, with Lidl removed from the Lot B reroute. Step 4 shows the Paltrack CSV columns LOT_CODE, PUC_CODE, COMMODITY, TARGET_MARKET, RETAILER_SPEC, CLEARANCE_STATUS, PALLET_HOLD_FLAG, and ELIGIBLE_ALT_MARKETS ready to import before container loading.</p>
+        <p class="walkthrough-summary" id="walkthrough-summary">The walkthrough is silent and captioned on screen. Step 1 shows a Hearshaw &amp; Kinnes PDF and Eurofins CSV arriving in the desk inbox and parsing into actives and mg/kg values. Extracts below 95% confidence route to human review before release. Step 2 shows Lot A Star Ruby grapefruit with triclopyr 0.04 mg/kg failing the EU Reg. 2026/1314 grapefruit MRL of 0.01 mg/kg from 6 January 2027, and Lot B soft citrus with imazalil 2.80 mg/kg inside the legal EU MRL of 5.0 mg/kg while failing illustrative Aldi EU 50% at 2.50 mg/kg and Lidl EU 33.3% at 1.67 mg/kg. Step 3 ranks residue-eligible candidate destinations in Great Britain, UAE / Middle East, China, and the United States. Phytosanitary protocols, import permits, and buyer specs still apply. Step 4 shows the Paltrack-ready CSV columns LOT_CODE, PUC_CODE, COMMODITY, TARGET_MARKET, RETAILER_SPEC, CLEARANCE_STATUS, PALLET_HOLD_FLAG, and ELIGIBLE_ALT_MARKETS for the packhouse to import before container loading.</p>
         <div class="demo-cta">
-          <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check</button>
+          <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 20-COA Risk Check</button>
         </div>
       </div>
     </section>
@@ -152,13 +153,13 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="demo-title">2027 MRL &amp; supermarket-spec sample lot preview</h2>
-          <p>Toggle three realistic South African citrus and table-grape COAs. The clearance matrix and Paltrack hold flag update immediately. These lots are illustrative previews for this page.</p>
+          <p>Toggle three realistic South African citrus and table-grape COAs. The pre-loading screening matrix and Paltrack-ready hold flag update immediately. These lots are illustrative previews for this page.</p>
         </div>
 
         <div class="lot-tabs" role="group" aria-label="Sample laboratory lots">
           <button class="lot-tab" type="button" data-lot="grapefruit" aria-pressed="true">Lot A · Grapefruit · Triclopyr 0.04</button>
           <button class="lot-tab" type="button" data-lot="mandarin" aria-pressed="false">Lot B · Soft Citrus · Imazalil 2.80</button>
-          <button class="lot-tab" type="button" data-lot="grape" aria-pressed="false">Lot C · Table Grapes · Clear</button>
+          <button class="lot-tab" type="button" data-lot="grape" aria-pressed="false">Lot C · Table Grapes · Within rules</button>
         </div>
 
         <div class="console">
@@ -187,16 +188,16 @@
           </article>
 
           <article class="panel">
-            <h3>Live clearance matrix</h3>
+            <h3>Pre-loading screening matrix</h3>
             <div class="matrix" id="matrix"></div>
             <div class="hold-banner hold" id="hold-banner"></div>
             <p class="reroute" id="reroute"></p>
           </article>
         </div>
 
-        <p class="demo-note" id="live-status" aria-live="polite"></p>
-        <p class="demo-note">Lot A is blocked for the EU under EU Reg 2026/1314 from 6 January 2027 and remains clear for Great Britain, Canada, UAE / Middle East, China, and the US. Lot B passes the legal EU imazalil MRL of 5.0 mg/kg on soft citrus / mandarins and fails Aldi EU’s 50% cap (2.50 mg/kg), Lidl EU’s 33.3% cap (1.67 mg/kg), and Edeka. Lot C clears legal MRLs and the enabled retailer specs.</p>
-        <p class="demo-note demo-disclaimer">This interactive demo uses illustrative sample lots and simplified rules. Production clearances run against verified statutory MRL tables and each exporter's current private retailer schedules.</p>
+        <p class="demo-note" id="demo-status" aria-live="polite"></p>
+        <p class="demo-note">Lot A is flagged for the EU under EU Reg. 2026/1314 from 6 January 2027. Residue screening on this sample remains within the illustrative GB, Canada, UAE / Middle East, China, and US tables used on this page. Lot B is inside the legal EU imazalil MRL of 5.0 mg/kg on soft citrus / mandarins and outside the illustrative Aldi EU 50% cap (2.50 mg/kg), Lidl EU 33.3% cap (1.67 mg/kg), and Edeka sample rule. Lot C is within the legal MRLs and enabled retailer specs used in this preview.</p>
+        <p class="demo-note demo-disclaimer">This interactive demo uses illustrative sample lots and simplified rules. Production screening runs against versioned statutory MRL tables and each exporter’s current contracted supermarket specification sheets. Alternative-market ranking on this page is pesticide MRL / residue eligibility only.</p>
         <div class="demo-cta">
           <button class="btn btn-primary" type="button" data-open-modal="risk">Run this check on 20 of your COAs</button>
         </div>
@@ -206,29 +207,29 @@
     <section class="section" id="capabilities" aria-labelledby="cap-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="cap-title">Four controls between the lab inbox and the vessel.</h2>
-          <p>ResidueGate is export-clearance software for South African packhouses and export desks, built to extend from SA origin desks to global counter-seasonal programmes.</p>
+          <h2 id="cap-title">Four controls between the lab inbox and the loading decision.</h2>
+          <p>ResidueGate is pre-loading compliance decision-support software for South African packhouses and export desks. Primary screening covers EU/UK MRLs and contracted UK/EU supermarket specs. Secondary-market residue screening covers GB, UAE, China, and the US.</p>
         </div>
         <div class="cap-grid">
           <article class="panel cap-card">
             <div class="num">01</div>
-            <h3>Automated lab COA ingestion</h3>
-            <p>Forward PDF or CSV reports from Hearshaw &amp; Kinnes, Eurofins, and Mérieux NutriSciences to a dedicated desk inbox. Deterministic parsing holds any extract below 95% confidence for human review.</p>
+            <h3>Lab COA parsing with human review</h3>
+            <p>Forward PDF or CSV reports from Hearshaw &amp; Kinnes, Eurofins, and Mérieux NutriSciences to a dedicated desk inbox. ResidueGate parses lab COAs and routes any extraction below 95% confidence to human review before release.</p>
           </article>
           <article class="panel cap-card">
             <div class="num">02</div>
-            <h3>Legal MRLs + private supermarket secondary specs</h3>
-            <p>Goes beyond static lookup tables such as Agri-Intel and Homologa. ResidueGate enforces private buyer caps at 33–70% of MRL, maximum active-ingredient counts, and retailer-banned actives.</p>
+            <h3>Versioned EU/UK MRLs + contracted supermarket specs</h3>
+            <p>Goes beyond static lookup tables such as Agri-Intel and Homologa. ResidueGate applies versioned EU/GB MRL rules and private buyer caps at 33–70% of MRL, maximum active-ingredient counts, and retailer-banned actives. Those private rules are configured and versioned from each exporter’s own contracted supermarket specification sheets, and updated whenever the exporter supplies a revised spec.</p>
           </article>
           <article class="panel cap-card">
             <div class="num">03</div>
-            <h3>Instant alternative-market rerouting</h3>
-            <p>Flags the exact failing active before palletisation and ranks compliant destinations across GB, the Middle East, China, and the US so fruit ships without a port rejection.</p>
+            <h3>Alternative-market residue screening</h3>
+            <p>Flags the failing active before palletisation and ranks candidate destinations across GB, UAE / Middle East, China, and the US by pesticide MRL / residue eligibility only. ResidueGate does not guarantee commercial or phytosanitary market access. Phytosanitary protocols, permitted actives, import permits, and buyer specs still apply.</p>
           </article>
           <article class="panel cap-card">
             <div class="num">04</div>
-            <h3>Zero ERP rip-and-replace</h3>
-            <p>Exports lot-level eligibility and pallet-hold CSV/EDI files directly into Paltrack, and bundles audit-ready retailer compliance packs alongside PhytClean and PPECB eCert documents.</p>
+            <h3>Paltrack-ready pallet-hold CSV export</h3>
+            <p>Exports Paltrack-ready pallet-hold CSV files that the packhouse imports into Paltrack, and bundles audit-ready retailer compliance packs alongside PhytClean and PPECB eCert documents. The packhouse imports the CSV into Paltrack. ResidueGate has no automated Paltrack API or EDI connection.</p>
           </article>
         </div>
       </div>
@@ -237,8 +238,8 @@
     <section class="section catalyst" id="onboarding" aria-labelledby="onboard-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="onboard-title">48-hour onboarding, then live holds.</h2>
-          <p>The desk stays in Paltrack. ResidueGate adds the COA inbox, the market matrix, and the hold file.</p>
+          <h2 id="onboard-title">48-hour initial setup (sample COA calibration and rule verification before operational use).</h2>
+          <p>The desk stays in Paltrack. ResidueGate adds the COA inbox, the market matrix, and the Paltrack-ready pallet-hold CSV. Operational use starts after sample COA calibration and rule verification.</p>
         </div>
         <div class="steps">
           <article class="panel">
@@ -249,19 +250,66 @@
           <article class="panel">
             <span class="step-time">Step 2 · 20 min</span>
             <h3>Target markets &amp; retailer spec matrix</h3>
-            <p>Enable EU, GB, US, China, and Middle East destinations plus Aldi, Lidl, Tesco, and Edeka secondary specs.</p>
+            <p>Enable EU/UK primary destinations plus GB, UAE, China, and US residue screening. Load Lidl, Aldi, Tesco, Albert Heijn, Rewe, and Edeka rules from the exporter’s contracted specification sheets.</p>
           </article>
           <article class="panel">
             <span class="step-time">Step 3 · Day 1</span>
             <h3>Historical COA calibration</h3>
-            <p>Upload 20 recent COAs to verify at least 98% extraction accuracy and establish the baseline 2027 risk matrix.</p>
+            <p>Upload 20 recent COAs to verify extraction against the 95% confidence review threshold and establish the baseline 2027 risk matrix.</p>
           </article>
           <article class="panel">
             <span class="step-time">Step 4 · Day 2</span>
-            <h3>Live intake &amp; Paltrack hold sync</h3>
-            <p>Auto-forward incoming COAs and export Paltrack pallet-hold CSVs before container loading.</p>
+            <h3>Direct intake &amp; Paltrack-ready CSV export</h3>
+            <p>Forward incoming COAs to the desk inbox and export Paltrack-ready pallet-hold CSV files that the packhouse imports into Paltrack before container loading.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="rule-log" aria-labelledby="rule-log-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="rule-log-title">Regulatory Change Log</h2>
+          <p>Inspectable statutory sources used for the examples on this page. ResidueGate stores each rule with its primary source, commodity scope, effective date, last verification date, and version/status. When a regulation is published or amended, the desk updates the versioned table after checking the primary source. Earlier versions remain inspectable so a COA screened on a given date can be traced to the rule version used. Private supermarket rules are versioned separately from each exporter’s contracted specification sheets.</p>
+        </div>
+        <p class="table-hint">On a narrow screen, scroll the table sideways to inspect every column.</p>
+        <div class="table-wrap panel log-panel">
+          <table class="rule-log-table">
+            <thead>
+              <tr>
+                <th>Regulation / Primary Source</th>
+                <th>Active &amp; Commodity Scope</th>
+                <th>Effective Date</th>
+                <th>Last Verified Date</th>
+                <th>Rule Version / Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Commission Regulation (EU) 2026/1314, OJ L 16.6.2026. <a href="https://eur-lex.europa.eu/eli/reg/2026/1314/oj/eng">EUR-Lex</a></td>
+                <td>Triclopyr. Grapefruit (0110010) and limes (0110040): 0.10 → 0.01* mg/kg. Oranges, lemons, and mandarins: 0.07 mg/kg. Products placed on the EU market before 6 January 2027 remain under the previous rules.</td>
+                <td>Applies from 6 January 2027</td>
+                <td>25 Dec 2026</td>
+                <td>EU-TRI-2026.1314 · Upcoming</td>
+              </tr>
+              <tr>
+                <td>Commission Regulation (EU) 2026/215, OJ L 30.1.2026. <a href="https://eur-lex.europa.eu/eli/reg/2026/215/oj/eng">EUR-Lex</a></td>
+                <td>Ethephon. Citrus fruits (0110000, including grapefruit, oranges, lemons, limes, mandarins): 0.01* mg/kg. Residue definition for fruit crops: ethephon. The cereals definition (code 0500000) is the sum of ethephon free and conjugates, expressed as ethephon. Other fruit examples in the same regulation: table grapes 1 mg/kg, apples 0.7 mg/kg, peaches 0.01* mg/kg, cherries 5 mg/kg.</td>
+                <td>Applies from 19 August 2026</td>
+                <td>25 Dec 2026</td>
+                <td>EU-ETH-2026.215 · In force</td>
+              </tr>
+              <tr>
+                <td>40 CFR § 180.586 (clothianidin tolerances), as amended by EPA final rule 91 FR 85217 (23 Dec 2026). <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-E/part-180/subpart-C/section-180.586">eCFR</a> · <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26133/extension-of-tolerances-for-emergency-exemptions-multiple-chemicals">Federal Register</a></td>
+                <td>Clothianidin. Fruit, citrus, group 10-10: time-limited tolerance 0.07 ppm under a FIFRA section 18 emergency exemption. Compliance is determined by measuring clothianidin. EPA extended the expiry from 31 December 2026 to 31 December 2029.</td>
+                <td>Extension effective 23 December 2026; tolerance expires 31 December 2029</td>
+                <td>25 Dec 2026</td>
+                <td>US-CLO-180.586 · In force (extended)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-note">GB MRLs are screened from the GB MRL Statutory Register and can diverge from EU values. This log cites primary sources. It is a buyer-facing extract, not a complete MRL database.</p>
       </div>
     </section>
 
@@ -269,24 +317,24 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="price-title">Start with a free check, then a credited 60-day founding pilot.</h2>
-          <p>The low-risk path is a free 20-COA Risk Check, a R25,000 60-day founding pilot, then an annual plan. Annual figures follow grower PUCs, retailer specs, and origins on the desk.</p>
+          <p>The low-risk path is a Free 20-COA Risk Check, a R25,000 60-day founding pilot, then an annual plan. Annual figures follow grower PUCs, retailer specs, and origins on the desk.</p>
         </div>
 
         <ol class="buy-ladder" aria-label="Low-risk buying ladder">
           <li class="panel">
             <span class="step-time">Step 1 · Free</span>
-            <h3>20-COA Risk Check</h3>
-            <p>24-hour turnaround and a 1-page ZAR exposure summary for the packhouse desk.</p>
+            <h3>Free 20-COA Risk Check</h3>
+            <p>24-hour turnaround. Screens 20 recent COAs against current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, plus a 1-page ZAR exposure summary for the packhouse desk.</p>
           </li>
           <li class="panel">
             <span class="step-time">Step 2 · R25,000</span>
             <h3>60-Day Founding Pilot</h3>
-            <p>100% credited toward the annual subscription on conversion within 60 days, plus a Day-45 “Rands Protected” ROI Scorecard.</p>
+            <p>100% credited toward the annual subscription on conversion within 60 days, plus a Day-45 “Rands Protected” ROI Scorecard covering lots flagged, residue-eligible reroute candidates, and Rand value associated with flagged lots.</p>
           </li>
           <li class="panel">
             <span class="step-time">Step 3 · Annual plan</span>
             <h3>Annual Plan</h3>
-            <p>Catching even one R1.5M–R2.5M rejected EU/UK reefer container pays for the annual plan 3–5× over.</p>
+            <p>Compare the annual subscription with the FOB value of a single reefer container. See the worked illustrative scenario below. Figures are illustrative, not an audited customer result.</p>
           </li>
         </ol>
 
@@ -302,10 +350,10 @@
             </div>
             <ul>
               <li>Scoped to 1 packhouse, up to 10 grower PUCs, and up to 30 lots</li>
-              <li>Automated lab COA parsing</li>
-              <li>Legal EU/UK MRL checks plus private supermarket secondary specs: Lidl 33.3%, Aldi 50%, Tesco, Albert Heijn, Rewe, Edeka</li>
-              <li>Alternative-market rerouting and Paltrack CSV pallet holds</li>
-              <li>1-page Rand-denominated “Rands Protected” ROI Scorecard on Day 45 for MD/CFO sign-off</li>
+              <li>Lab COA parsing, with extraction below 95% confidence routed to human review</li>
+              <li>EU/UK primary MRL screening plus contracted supermarket specification rules: Lidl, Aldi, Tesco, Albert Heijn, Rewe, Edeka</li>
+              <li>Secondary-market residue screening and Paltrack-ready pallet-hold CSV export</li>
+              <li>1-page Rand-denominated “Rands Protected” ROI Scorecard on Day 45 for MD/CFO review</li>
             </ul>
           </div>
         </article>
@@ -319,8 +367,8 @@
               <li>1 packhouse</li>
               <li>Up to 30–50 grower PUCs</li>
               <li>Top SA lab parsers</li>
-              <li>Core EU/UK retailer specs</li>
-              <li>Paltrack CSV sync</li>
+              <li>Core EU/UK retailer specs from contracted sheets</li>
+              <li>Paltrack-ready pallet-hold CSV export</li>
             </ul>
             <a class="btn btn-secondary" href="#walkthrough">Watch Walkthrough</a>
           </article>
@@ -332,12 +380,12 @@
             <ul>
               <li>Multi-packhouse export desks</li>
               <li>Up to 150 grower PUCs</li>
-              <li>Unlimited private supermarket secondary specs</li>
-              <li>Alternative-market rerouting</li>
+              <li>Unlimited private supermarket specs from contracted sheets</li>
+              <li>Secondary-market residue screening</li>
               <li>PhytClean / eCert doc packs</li>
               <li>API access</li>
             </ul>
-            <button class="btn btn-gold" type="button" data-open-modal="risk">Start with the 2027 risk check</button>
+            <button class="btn btn-gold" type="button" data-open-modal="risk">Start with the Free 20-COA Risk Check</button>
           </article>
           <article class="panel price-card">
             <h3>Global Group</h3>
@@ -353,18 +401,64 @@
         </div>
 
         <aside class="panel roi-panel" aria-labelledby="roi-title">
-          <h3 id="roi-title">CFO-ready Rands Protected math</h3>
-          <p>A rejected EU/UK reefer container is a R1.5M–R2.5M cash event after packing, cold chain, and freight are already spent. Catching even one of those containers pays for the annual plan 3–5× over. The Day-45 scorecard reports lots held, lots rerouted, and Rand value protected so the MD and CFO can sign off before conversion.</p>
+          <h3 id="roi-title">Worked Illustrative Scenario</h3>
+          <p class="roi-label">Illustrative scenario — not an audited customer result</p>
+          <dl class="roi-grid">
+            <div>
+              <dt>Single reefer container FOB value exposed</dt>
+              <dd>R2,000,000</dd>
+            </div>
+            <div>
+              <dt>Pre-loading compliance issues flagged</dt>
+              <dd>1 container</dd>
+            </div>
+            <div>
+              <dt>Potential financial exposure avoided</dt>
+              <dd>R2,000,000</dd>
+            </div>
+            <div>
+              <dt>Annual subscription comparison</dt>
+              <dd>R180,000/yr (Single Packhouse — ~11× illustrative ratio) or R430,000–R750,000/yr (Exporter Desk — ~2.7–4.7× illustrative ratio)</dd>
+            </div>
+          </dl>
+          <p>Arithmetic: R2,000,000 ÷ R180,000 ≈ 11.1; R2,000,000 ÷ R750,000 ≈ 2.7; R2,000,000 ÷ R430,000 ≈ 4.7. This scenario assumes the flagged issue would otherwise have put the full FOB value at risk. Actual outcomes depend on the lot, the market, freight already spent, and the exporter’s loading decision. The Day-45 scorecard reports lots flagged, residue-eligible reroute candidates, and Rand value associated with flagged lots so the MD and CFO can review before conversion.</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="section catalyst" id="trust" aria-labelledby="trust-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="trust-title">Trust, governance, and the limits of the desk.</h2>
+          <p>ResidueGate is in founding-pilot stage. The statements below describe how Korsen handles files, decisions, and support for desks in the 2027 Founding Pilot cohort.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="panel" id="about">
+            <h3>About Korsen &amp; Founding Pilot Stage</h3>
+            <p>Korsen is a South African software team focused on fresh-produce export compliance. ResidueGate is our pre-loading MRL and supermarket-spec screening desk. We are currently onboarding our 2027 Founding Pilot cohort in South Africa. Direct contact: <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a>. We are onboarding founding pilot partners and will publish customer results only when a partner agrees to be named.</p>
+          </article>
+          <article class="panel" id="security">
+            <h3>Data Security, Confidentiality &amp; Retention</h3>
+            <p>Emailed COAs and retailer specification sheets are treated as strictly confidential to the submitting exporter and are never shared across customers. A mutual NDA is available before you send files. Standalone Free 20-COA Risk Check files are deleted on request, or within 30 days if you do not proceed to a pilot. See the <a href="privacy.html">Privacy Policy</a>.</p>
+          </article>
+          <article class="panel" id="scope">
+            <h3>Decision-Support Scope &amp; Liability Boundary</h3>
+            <p>ResidueGate is a pre-loading compliance decision-support tool. It flags MRL, residue, and contracted supermarket-spec risks so the desk can make a better loading decision. Final loading, phytosanitary clearance, and statutory export clearance remain the responsibility of the exporter’s Technical Manager and accredited bodies. See the <a href="terms.html">Terms</a>.</p>
+          </article>
+          <article class="panel" id="support">
+            <h3>Support Arrangements</h3>
+            <p>South African business-hours support, with packing-season coverage, is available via <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a>. Founding pilot desks receive dedicated onboarding check-ins during the 48-hour initial setup and through the 60-day pilot.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="section closing">
       <div class="wrap">
-        <h2>Clear the COA before the container is sealed.</h2>
-        <p>Run the free 2027 MRL Risk Check on 20 recent laboratory reports, request the R25,000 60-day founding pilot (fully credited toward your annual subscription upon conversion), or watch the silent walkthrough of the Paltrack hold file.</p>
+        <h2>Screen the COA before the container is sealed.</h2>
+        <p>Run the Free 20-COA Risk Check on 20 recent laboratory reports, request the R25,000 60-day founding pilot (fully credited toward your annual subscription upon conversion), or watch the silent walkthrough of the Paltrack-ready pallet-hold CSV.</p>
         <div class="hero-actions">
-          <button class="btn btn-gold" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check (20 COAs, 24-Hour Turnaround)</button>
+          <button class="btn btn-gold" type="button" data-open-modal="risk">Run a Free 20-COA Risk Check (24-Hour Turnaround)</button>
           <button class="btn btn-secondary" type="button" data-open-modal="pilot" style="color:#eef3ef;border-color:#8aa399;">Request the R25K 60-Day Pilot</button>
           <a class="btn btn-secondary" href="#walkthrough" style="color:#eef3ef;border-color:#8aa399;">Watch Walkthrough</a>
         </div>
@@ -374,8 +468,13 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>ResidueGate by Korsen · korsen.co.za · Fresh produce export MRL and supermarket secondary-spec clearance.</p>
-      <p>Sample lots on this page are illustrative. Live clearance uses contracted retailer specs and current official MRL tables. Intake opens a pre-filled email to hello@korsen.co.za.</p>
+      <p>ResidueGate by Korsen · korsen.co.za · Pre-loading MRL and supermarket-spec risk detection for fresh-produce export desks.</p>
+      <p>Sample lots on this page are illustrative. Production screening uses versioned official MRL tables and each exporter’s contracted retailer specification sheets. Intake opens a pre-filled email to hello@korsen.co.za.</p>
+      <p class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a>
+      </p>
     </div>
   </footer>
 
@@ -383,11 +482,11 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-head">
         <button class="modal-close" id="modal-close" type="button" aria-label="Close form">&times;</button>
-        <h2 id="modal-title">Free 2027 MRL Risk Check</h2>
+        <h2 id="modal-title">Free 20-COA Risk Check</h2>
         <p class="muted" id="modal-lede"></p>
       </div>
       <form class="form-grid" id="intake-form">
-        <input type="hidden" id="field-intent" value="2027 MRL Risk Check">
+        <input type="hidden" id="field-intent" value="Free 20-COA Risk Check">
         <label class="hp">Company website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <label>Full name
           <input id="intake-name" name="name" autocomplete="name" required>
@@ -419,6 +518,7 @@
         <label class="full">Notes
           <textarea id="intake-notes" name="notes" placeholder="Paltrack in use, labs, number of PUCs, COA count"></textarea>
         </label>
+        <p class="modal-legal full">This form prepares an email to hello@korsen.co.za. Nothing is stored on this site. File handling follows the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>. A mutual NDA is available before you send COAs or specification sheets.</p>
         <div class="form-actions full">
           <button class="btn btn-primary" type="submit">Open pre-filled email</button>
           <button class="btn btn-secondary" id="prepare-brief" type="button">Prepare brief</button>
