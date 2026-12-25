@@ -112,9 +112,25 @@ a:hover {
   height: 32px;
 }
 
-.brand span {
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.1;
+}
+
+.brand-name {
   font-family: Fraunces, Georgia, serif;
   font-size: 1.2rem;
+}
+
+.brand-by {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--botanical);
 }
 
 .nav {
@@ -672,10 +688,12 @@ th {
 .modal {
   width: min(640px, 100%);
   max-height: calc(100vh - 48px);
-  overflow: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: var(--card);
   border-radius: 18px;
-  padding: 22px;
+  padding: 0;
   box-shadow: var(--shadow);
 }
 
@@ -686,11 +704,11 @@ th {
 }
 
 .modal-head {
-  position: sticky;
-  top: 0;
+  position: relative;
+  flex: 0 0 auto;
   background: var(--card);
   z-index: 1;
-  padding-bottom: 4px;
+  padding: 22px 22px 8px;
 }
 
 .modal-close {
@@ -706,7 +724,9 @@ th {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 0;
+  overflow: auto;
+  padding: 8px 22px 22px;
 }
 
 .form-grid .full,
