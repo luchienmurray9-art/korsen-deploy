@@ -32,9 +32,9 @@
         { name: "Edeka secondary spec", status: "fail" }
       ],
       hold: true,
-      holdTitle: "Paltrack hold · EU-bound pallets",
-      holdBody: "Triclopyr 0.04 mg/kg is inside the EU grapefruit MRL of 0.10 mg/kg until 5 January 2027 and fails EU Reg 2026/1314 from 6 January 2027 (0.01 mg/kg). Hold EU supermarket lots before container loading.",
-      reroute: "Compliant alternative destinations ranked: Great Britain, Canada, UAE / Middle East, China, United States."
+      holdTitle: "Paltrack-ready hold flag · EU-bound pallets",
+      holdBody: "Triclopyr 0.04 mg/kg is inside the EU grapefruit MRL of 0.10 mg/kg until 5 January 2027 and fails EU Reg. 2026/1314 from 6 January 2027 (0.01 mg/kg). Flag EU supermarket lots for a hold decision before container loading.",
+      reroute: "Residue-eligible candidate destinations ranked: Great Britain, Canada, UAE / Middle East, China, United States. Phytosanitary protocols, import permits, and buyer specs still apply."
     },
     mandarin: {
       id: "mandarin",
@@ -63,9 +63,9 @@
         { name: "Sainsbury's spec", status: "pass" }
       ],
       hold: true,
-      holdTitle: "Paltrack hold · Aldi / Lidl / Edeka programmes",
-      holdBody: "Imazalil 2.80 mg/kg is inside the legal EU MRL of 5.0 mg/kg for soft citrus / mandarins and outside Aldi EU's 50% cap (2.50 mg/kg) and Lidl EU's 33.3% cap (1.67 mg/kg). Legal clearance is not buyer clearance.",
-      reroute: "Keep fruit moving on Tesco GB, Sainsbury's, GB wholesale, UAE / Middle East, China, or US programmes that accept 2.80 mg/kg imazalil."
+      holdTitle: "Paltrack-ready hold flag · Aldi / Lidl / Edeka programmes",
+      holdBody: "Imazalil 2.80 mg/kg is inside the legal EU MRL of 5.0 mg/kg for soft citrus / mandarins and outside the illustrative Aldi EU 50% cap (2.50 mg/kg) and Lidl EU 33.3% cap (1.67 mg/kg). A result inside the legal MRL can still fail a contracted retailer spec.",
+      reroute: "Residue-eligible candidate programmes on this sample: Tesco GB, Sainsbury's, GB wholesale, UAE / Middle East, China, or US, where 2.80 mg/kg imazalil is within the illustrative tables. Commercial and phytosanitary access is not guaranteed."
     },
     grape: {
       id: "grape",
@@ -94,9 +94,9 @@
         { name: "Edeka secondary spec", status: "pass" }
       ],
       hold: false,
-      holdTitle: "Paltrack release · all enabled programmes",
-      holdBody: "No legal MRL or supermarket secondary-spec breach on this sample COA. Lot remains eligible for palletisation and container loading.",
-      reroute: "No reroute required. Audit pack can travel with PhytClean and PPECB eCert documents."
+      holdTitle: "Paltrack-ready release flag · enabled programmes on this sample",
+      holdBody: "No legal MRL or contracted supermarket-spec breach on this sample COA. The desk can consider palletisation. Final loading remains with the exporter’s Technical Manager.",
+      reroute: "No residue reroute indicated on this sample. An audit pack can travel with PhytClean and PPECB eCert documents."
     }
   };
 
@@ -112,7 +112,7 @@
 
   function badge(status) {
     var cls = status === "pass" ? "badge-pass" : "badge-fail";
-    var label = status === "pass" ? "Clear" : "Blocked";
+    var label = status === "pass" ? "Within rule" : "Flagged";
     return '<span class="badge ' + cls + '">' + label + "</span>";
   }
 
@@ -164,7 +164,7 @@
     banner.className = "hold-banner " + (lot.hold ? "hold" : "release");
     banner.innerHTML = "<strong>" + lot.holdTitle + "</strong>" + lot.holdBody;
     $("reroute").textContent = lot.reroute;
-    $("live-status").textContent = lot.tab + " clearance matrix updated.";
+    $("demo-status").textContent = lot.tab + " screening matrix updated.";
   }
 
   function openNav(open) {
@@ -179,11 +179,11 @@
     var pilot = modalMode === "pilot";
     $("modal-title").textContent = pilot
       ? "R25K 60-Day Founding Pilot"
-      : "Free 2027 MRL Risk Check";
+      : "Free 20-COA Risk Check";
     $("modal-lede").textContent = pilot
-      ? "The R25,000 once-off founding pilot covers 1 packhouse, up to 10 grower PUCs, and up to 30 lots for 60 days. The pilot fee is 100% credited toward an annual subscription upon conversion within 60 days. This form prepares an email — nothing is stored on this site."
-      : "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
-    $("field-intent").value = pilot ? "R25K 60-Day Founding Pilot" : "2027 MRL Risk Check";
+      ? "The R25,000 once-off founding pilot covers 1 packhouse, up to 10 grower PUCs, and up to 30 lots for 60 days. The pilot fee is 100% credited toward an annual subscription upon conversion within 60 days. Setup includes sample COA calibration and rule verification before operational use. This form prepares an email — nothing is stored on this site."
+      : "Send 20 recent ISO 17025 COAs after this brief. The Free 20-COA Risk Check screens current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, then returns a risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
+    $("field-intent").value = pilot ? "R25K 60-Day Founding Pilot" : "Free 20-COA Risk Check";
     $("intake-role").placeholder = pilot
       ? "MD, CFO, export manager, packhouse GM"
       : "Export manager, QC, packhouse GM";
@@ -254,7 +254,7 @@
       "",
       modalMode === "pilot"
         ? "Please start the ResidueGate R25K 60-Day Founding Pilot (R25,000 once-off, 100% credited on conversion within 60 days) and schedule the Day-45 Rands Protected ROI Scorecard."
-        : "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround) and return a 1-page ZAR exposure summary."
+        : "Please run the Free 20-COA Risk Check on 20 recent COAs (24-hour turnaround) against current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, and return a 1-page ZAR exposure summary."
     ].join("\n");
   }
 
@@ -280,7 +280,7 @@
     var subject = encodeURIComponent(
       modalMode === "pilot"
         ? "ResidueGate R25K 60-Day Founding Pilot Request"
-        : "ResidueGate — " + prepared.values.intent + " — " + prepared.values.org
+        : "ResidueGate — Free 20-COA Risk Check — " + prepared.values.org
     );
     var body = encodeURIComponent(prepared.brief);
     window.location.href = "mailto:" + CONTACT + "?subject=" + subject + "&body=" + body;
