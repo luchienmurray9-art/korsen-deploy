@@ -150,6 +150,11 @@ a:hover {
   color: var(--botanical-deep);
 }
 
+.nav .btn-primary,
+.nav .btn-primary:hover {
+  color: #f6f3ec;
+}
+
 .nav-toggle {
   display: none;
   border: 1px solid var(--line);
@@ -543,6 +548,59 @@ th {
   margin-top: 18px;
 }
 
+.walkthrough {
+  background: var(--paper);
+}
+
+.walkthrough-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.walkthrough-player {
+  padding: 14px;
+}
+
+.walkthrough-player video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0d2e26;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+}
+
+.walkthrough-player figcaption {
+  margin: 12px 4px 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.walkthrough-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.walkthrough-steps h3 {
+  margin: 0 0 6px;
+}
+
+.walkthrough-summary {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.closing .btn-secondary:hover {
+  color: #fff;
+  border-color: #eef3ef;
+}
+
 .cap-grid,
 .price-grid,
 .steps {
@@ -808,7 +866,8 @@ textarea {
   .catalyst-grid,
   .cap-grid,
   .price-grid,
-  .steps {
+  .steps,
+  .walkthrough-grid {
     grid-template-columns: 1fr;
   }
 

@@ -31,11 +31,12 @@
       </a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#walkthrough">Walkthrough</a>
         <a href="#demo">Sample lots</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#onboarding">48-hour setup</a>
         <a href="#pricing">Pricing</a>
-        <button class="btn btn-primary header-cta" type="button" data-open-modal="demo">Book a demo</button>
+        <a class="btn btn-primary header-cta" href="#walkthrough">Watch Walkthrough</a>
       </nav>
     </div>
   </header>
@@ -49,7 +50,7 @@
           <p class="lede">ResidueGate by Korsen automatically clears every ISO 17025 lab COA against live EU, GB, US, China, and Middle East MRLs plus private supermarket secondary specs (Tesco, Aldi, Lidl, Edeka) — and syncs pallet holds straight to Paltrack.</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check (20 COAs, 24-Hour Turnaround)</button>
-            <button class="btn btn-secondary" type="button" data-open-modal="demo">Book a 15-Min Packhouse Demo</button>
+            <a class="btn btn-secondary" href="#walkthrough">Watch Walkthrough</a>
           </div>
           <div class="trust-row" aria-label="Operating context">
             <span class="chip">ISO 17025 COA intake</span>
@@ -99,6 +100,50 @@
             <h3>A rejected container is a cash event.</h3>
             <p>A missed line puts a R1.5M–R2.5M ($85K–$140K) container at risk at Rotterdam or Felixstowe, after packing, cold chain, and freight are already spent.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section walkthrough" id="walkthrough" aria-labelledby="walkthrough-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="walkthrough-title">How It Works — Walkthrough &amp; Step-by-Step Instructions</h2>
+          <p>Watch the silent product walkthrough, or skim the four desk steps in about 15 seconds. ResidueGate by Korsen turns ISO 17025 lab COAs into Paltrack pallet holds before container loading.</p>
+        </div>
+        <div class="walkthrough-grid">
+          <figure class="walkthrough-player panel">
+            <video controls playsinline preload="metadata" poster="walkthrough-poster.png" width="1920" height="1080" aria-describedby="walkthrough-summary">
+              <source src="walkthrough.mp4" type="video/mp4">
+              Your browser cannot play this walkthrough video. Read the four steps beside the player, or email 20 recent lab COAs to hello@korsen.co.za.
+            </video>
+            <figcaption>Silent visual walkthrough of the ResidueGate desk: forward a Hearshaw &amp; Kinnes or Eurofins COA, check legal MRLs and supermarket caps, rank alternative markets, then export the Paltrack pallet-hold CSV.</figcaption>
+          </figure>
+          <ol class="walkthrough-steps">
+            <li class="panel">
+              <span class="step-time">Step 1</span>
+              <h3>Send 20 recent lab COAs</h3>
+              <p>Email 20 recent ISO 17025 COAs to <a href="mailto:hello@korsen.co.za">hello@korsen.co.za</a>. Anonymised reports are fine.</p>
+            </li>
+            <li class="panel">
+              <span class="step-time">Step 2</span>
+              <h3>Legal MRLs and supermarket caps</h3>
+              <p>We run them against CGA/CRI No. 61 legal MRLs and your target supermarket caps.</p>
+            </li>
+            <li class="panel">
+              <span class="step-time">Step 3</span>
+              <h3>Review the 2027 Risk Matrix</h3>
+              <p>Review your 2027 Risk Matrix and flagged lots within 24 hours.</p>
+            </li>
+            <li class="panel">
+              <span class="step-time">Step 4</span>
+              <h3>Export Paltrack pallet-hold CSVs</h3>
+              <p>Export Paltrack pallet-hold CSVs on live intake once onboarded.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="walkthrough-summary" id="walkthrough-summary">The walkthrough is silent and captioned on screen. Step 1 shows a Hearshaw &amp; Kinnes PDF and Eurofins CSV arriving in the desk inbox and parsing into actives and mg/kg values. Step 2 shows Lot A Star Ruby grapefruit with triclopyr 0.04 mg/kg failing the EU Reg 2026/1314 grapefruit MRL of 0.01 mg/kg from 6 January 2027, and Lot B soft citrus with imazalil 2.80 mg/kg passing the legal EU MRL of 5.0 mg/kg while failing Aldi EU 50% at 2.50 mg/kg and Lidl EU 33.3% at 1.67 mg/kg. Step 3 ranks Great Britain, UAE / Middle East, China, and the United States so fruit keeps moving, with Lidl removed from the Lot B reroute. Step 4 shows the Paltrack CSV columns LOT_CODE, PUC_CODE, COMMODITY, TARGET_MARKET, RETAILER_SPEC, CLEARANCE_STATUS, PALLET_HOLD_FLAG, and ELIGIBLE_ALT_MARKETS ready to import before container loading.</p>
+        <div class="demo-cta">
+          <button class="btn btn-primary" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check</button>
         </div>
       </div>
     </section>
@@ -236,7 +281,7 @@
               <li>5 retailer specs</li>
               <li>Paltrack CSV sync</li>
             </ul>
-            <button class="btn btn-secondary" type="button" data-open-modal="demo">Book a packhouse demo</button>
+            <a class="btn btn-secondary" href="#walkthrough">Watch Walkthrough</a>
           </article>
           <article class="panel price-card featured">
             <span class="ribbon">Recommended</span>
@@ -261,7 +306,7 @@
               <li>Custom retailer-spec SLA</li>
               <li>SSO</li>
             </ul>
-            <button class="btn btn-secondary" type="button" data-open-modal="demo">Talk to the group desk</button>
+            <a class="btn btn-secondary" href="#walkthrough">Watch Walkthrough</a>
           </article>
         </div>
       </div>
@@ -270,10 +315,10 @@
     <section class="section closing">
       <div class="wrap">
         <h2>Clear the COA before the container is sealed.</h2>
-        <p>Run the free 2027 MRL Risk Check on 20 recent laboratory reports, or book a 15-minute packhouse demo with the Paltrack hold file on screen.</p>
+        <p>Run the free 2027 MRL Risk Check on 20 recent laboratory reports, or watch the silent walkthrough of the Paltrack hold file.</p>
         <div class="hero-actions">
           <button class="btn btn-gold" type="button" data-open-modal="risk">Run a Free 2027 MRL Risk Check (20 COAs, 24-Hour Turnaround)</button>
-          <button class="btn btn-secondary" type="button" data-open-modal="demo" style="color:#eef3ef;border-color:#8aa399;">Book a 15-Min Packhouse Demo</button>
+          <a class="btn btn-secondary" href="#walkthrough" style="color:#eef3ef;border-color:#8aa399;">Watch Walkthrough</a>
         </div>
       </div>
     </section>
@@ -324,7 +369,7 @@
           <input id="intake-markets" name="markets" placeholder="EU, GB, Aldi, Tesco, UAE">
         </label>
         <label class="full">Notes
-          <textarea id="intake-notes" name="notes" placeholder="Paltrack in use, labs, number of PUCs, preferred demo window"></textarea>
+          <textarea id="intake-notes" name="notes" placeholder="Paltrack in use, labs, number of PUCs, COA count"></textarea>
         </label>
         <div class="form-actions full">
           <button class="btn btn-primary" type="submit">Open pre-filled email</button>

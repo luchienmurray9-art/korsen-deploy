@@ -101,7 +101,6 @@
   };
 
   var currentLot = "grapefruit";
-  var modalMode = "risk";
   var lastFocus = null;
 
   function $(id) {
@@ -172,24 +171,19 @@
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
-  function setModalCopy(mode) {
-    modalMode = mode;
-    var risk = mode === "risk";
-    $("modal-title").textContent = risk
-      ? "Free 2027 MRL Risk Check"
-      : "Book a 15-Min Packhouse Demo";
-    $("modal-lede").textContent = risk
-      ? "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix within 24 hours. This form prepares an email — nothing is stored on this site."
-      : "Tell us the packhouse, commodities, and Paltrack setup. We will confirm a 15-minute walkthrough. This form prepares an email — nothing is stored on this site.";
-    $("field-intent").value = risk ? "2027 MRL Risk Check" : "Packhouse Demo";
+  function setModalCopy() {
+    $("modal-title").textContent = "Free 2027 MRL Risk Check";
+    $("modal-lede").textContent =
+      "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix within 24 hours. This form prepares an email — nothing is stored on this site.";
+    $("field-intent").value = "2027 MRL Risk Check";
     $("brief-box").classList.remove("show");
     $("form-status").textContent = "";
   }
 
-  function openModal(mode) {
+  function openModal() {
     lastFocus = document.activeElement;
     $("intake-form").reset();
-    setModalCopy(mode);
+    setModalCopy();
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -243,9 +237,7 @@
       "Sample lot viewed: " + values.lot,
       "Notes: " + (values.notes || "—"),
       "",
-      modalMode === "risk"
-        ? "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround)."
-        : "Please book a 15-minute packhouse demo."
+      "Please run the free 2027 MRL Risk Check on 20 recent COAs (24-hour turnaround)."
     ].join("\n");
   }
 
@@ -300,7 +292,7 @@
   document.querySelectorAll("[data-open-modal]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       openNav(false);
-      openModal(btn.getAttribute("data-open-modal"));
+      openModal();
     });
   });
 
