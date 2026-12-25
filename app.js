@@ -181,7 +181,7 @@
       ? "R50K 90-Day Packhouse Pilot"
       : "Free 2027 MRL Risk Check";
     $("modal-lede").textContent = pilot
-      ? "The R50,000 once-off pilot covers 1 packhouse, up to 15 grower PUCs, and up to 50 lots for 90 days. It is 100% credited toward your annual plan if you convert within 90 days. This form prepares an email — nothing is stored on this site."
+      ? "The R50,000 once-off pilot covers 1 packhouse, up to 15 grower PUCs, and up to 50 lots for 90 days. The pilot fee is fully credited toward an annual subscription upon conversion within 90 days. This form prepares an email — nothing is stored on this site."
       : "Send 20 recent ISO 17025 COAs after this brief. ResidueGate returns a 2027 EU/UK and supermarket-spec risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
     $("field-intent").value = pilot ? "R50K 90-Day Pilot" : "2027 MRL Risk Check";
     $("intake-role").placeholder = pilot
