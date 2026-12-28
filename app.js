@@ -104,7 +104,7 @@
   var modalMode = "risk";
   var lastFocus = null;
   var submitGeneration = 0;
-  var submitController = null;
+  var submitInFlight = false;
   var PILOT_NOTES =
     "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
 
@@ -220,16 +220,12 @@
     $("modal-success").hidden = !show;
   }
 
-  function cancelSubmit() {
+  function detachSubmitView() {
     submitGeneration += 1;
-    if (submitController) {
-      submitController.abort();
-      submitController = null;
-    }
   }
 
   function openModal(mode) {
-    cancelSubmit();
+    detachSubmitView();
     lastFocus = document.activeElement;
     $("intake-form").reset();
     setModalCopy(mode);
@@ -239,11 +235,15 @@
     var fields = $("intake-form").querySelector(".form-grid");
     if (fields) fields.scrollTop = 0;
     $("modal-backdrop").scrollTop = 0;
+    if (submitInFlight) {
+      setSubmitting(true);
+      setFormStatus("Finishing the previous send…", "loading");
+    }
     $("intake-name").focus({ preventScroll: true });
   }
 
   function closeModal() {
-    cancelSubmit();
+    detachSubmitView();
     $("modal-backdrop").classList.remove("open");
     $("modal-backdrop").setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -284,11 +284,10 @@
       return;
     }
 
-    if (submitController) return;
+    if (submitInFlight) return;
 
-    var generation = ++submitGeneration;
-    var controller = new AbortController();
-    submitController = controller;
+    var generation = submitGeneration;
+    submitInFlight = true;
     setSubmitting(true);
     setFormStatus("Sending your request…", "loading");
 
@@ -302,8 +301,7 @@
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(values),
-      signal: controller.signal
+      body: JSON.stringify(values)
     })
       .then(function (response) {
         return response.json().then(
@@ -328,14 +326,16 @@
           "Could not send your request. Please try again or email " + CONTACT + ".";
         setFormStatus(message, "error");
       })
-      .catch(function (error) {
-        if (!stillCurrent() || (error && error.name === "AbortError")) return;
+      .catch(function () {
+        if (!stillCurrent()) return;
         setFormStatus("Could not send your request. Please try again or email " + CONTACT + ".", "error");
       })
       .then(function () {
-        if (submitController === controller) submitController = null;
-        if (!stillCurrent()) return;
+        submitInFlight = false;
+        if (!$("modal-backdrop").classList.contains("open")) return;
+        if (!$("modal-success").hidden) return;
         setSubmitting(false);
+        if (!stillCurrent()) setFormStatus("", "");
       });
   }
 
