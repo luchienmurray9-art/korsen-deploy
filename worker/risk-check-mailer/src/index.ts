@@ -14,7 +14,7 @@ const LIMITS = {
   markets: 240,
   notes: 4000,
   lot: 80,
-  website: 200,
+  hp: 200,
 } as const;
 
 type IntakePayload = {
@@ -28,7 +28,7 @@ type IntakePayload = {
   markets: string;
   notes: string;
   lot: string;
-  website: string;
+  hp: string;
 };
 
 function json(status: number, body: { ok: true } | { ok: false; error: string }): Response {
@@ -62,7 +62,7 @@ function parsePayload(input: unknown): { ok: true; payload: IntakePayload } | { 
     payload[key] = value;
   }
 
-  if (!payload.website) {
+  if (!payload.hp) {
     if (!payload.name || !payload.org || !payload.email) {
       return { ok: false, error: "Name, packhouse or export desk, and email are required." };
     }
@@ -176,7 +176,7 @@ export default {
       return json(400, result);
     }
 
-    if (result.payload.website) {
+    if (result.payload.hp) {
       return json(200, { ok: true });
     }
 

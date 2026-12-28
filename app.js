@@ -103,6 +103,8 @@
   var currentLot = "grapefruit";
   var modalMode = "risk";
   var lastFocus = null;
+  var submitGeneration = 0;
+  var submitController = null;
   var PILOT_NOTES =
     "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
 
@@ -218,7 +220,16 @@
     $("modal-success").hidden = !show;
   }
 
+  function cancelSubmit() {
+    submitGeneration += 1;
+    if (submitController) {
+      submitController.abort();
+      submitController = null;
+    }
+  }
+
   function openModal(mode) {
+    cancelSubmit();
     lastFocus = document.activeElement;
     $("intake-form").reset();
     setModalCopy(mode);
@@ -232,6 +243,7 @@
   }
 
   function closeModal() {
+    cancelSubmit();
     $("modal-backdrop").classList.remove("open");
     $("modal-backdrop").setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -250,7 +262,7 @@
       markets: $("intake-markets").value.trim(),
       notes: $("intake-notes").value.trim(),
       lot: LOTS[currentLot].tab,
-      website: $("intake-website").value.trim()
+      hp: $("intake-hp").value.trim()
     };
   }
 
@@ -272,8 +284,17 @@
       return;
     }
 
+    if (submitController) return;
+
+    var generation = ++submitGeneration;
+    var controller = new AbortController();
+    submitController = controller;
     setSubmitting(true);
     setFormStatus("Sending your request…", "loading");
+
+    function stillCurrent() {
+      return generation === submitGeneration && $("modal-backdrop").classList.contains("open");
+    }
 
     fetch("/api/risk-check", {
       method: "POST",
@@ -281,7 +302,8 @@
         "Content-Type": "application/json",
         Accept: "application/json"
       },
-      body: JSON.stringify(values)
+      body: JSON.stringify(values),
+      signal: controller.signal
     })
       .then(function (response) {
         return response.json().then(
@@ -294,6 +316,7 @@
         );
       })
       .then(function (result) {
+        if (!stillCurrent()) return;
         if (result.response.ok && result.body && result.body.ok === true) {
           setFormStatus("", "");
           showSuccess(true);
@@ -305,10 +328,13 @@
           "Could not send your request. Please try again or email " + CONTACT + ".";
         setFormStatus(message, "error");
       })
-      .catch(function () {
+      .catch(function (error) {
+        if (!stillCurrent() || (error && error.name === "AbortError")) return;
         setFormStatus("Could not send your request. Please try again or email " + CONTACT + ".", "error");
       })
       .then(function () {
+        if (submitController === controller) submitController = null;
+        if (!stillCurrent()) return;
         setSubmitting(false);
       });
   }
