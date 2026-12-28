@@ -1,0 +1,11 @@
+{
+  "name": "korsen-deploy",
+  "private": true,
+  "scripts": {
+    "pages:types": "wrangler types ./functions/types.d.ts",
+    "pages:dev": "wrangler pages dev . --service MAILER=korsen-risk-check-mailer"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
