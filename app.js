@@ -105,7 +105,7 @@
   var lastFocus = null;
   var submitInFlight = false;
   var pendingMode = null;
-  var unseenOutcome = null;
+  var storedOutcomes = { risk: null, pilot: null };
   var outcomeVisible = false;
   var PILOT_NOTES =
     "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
@@ -252,6 +252,11 @@
     $("intake-name").focus({ preventScroll: true });
   }
 
+  function otherSendMessage() {
+    var label = pendingMode === "pilot" ? "founding pilot" : "Free 20-COA Risk Check";
+    return "The " + label + " request is still sending. You can submit this one when it finishes.";
+  }
+
   function openModal(mode) {
     var requested = mode === "pilot" ? "pilot" : "risk";
     lastFocus = document.activeElement;
@@ -271,9 +276,9 @@
       return;
     }
 
-    if (unseenOutcome && unseenOutcome.mode === requested) {
-      var outcome = unseenOutcome;
-      unseenOutcome = null;
+    if (storedOutcomes[requested]) {
+      var outcome = storedOutcomes[requested];
+      storedOutcomes[requested] = null;
       presentOutcome(outcome);
       return;
     }
@@ -281,11 +286,16 @@
     $("intake-form").reset();
     setModalCopy(requested);
     outcomeVisible = false;
+    if (submitInFlight) {
+      setSubmitting(true);
+      setFormStatus(otherSendMessage(), "loading");
+      $("modal-close").focus({ preventScroll: true });
+      return;
+    }
     $("intake-name").focus({ preventScroll: true });
   }
 
   function closeModal() {
-    if (outcomeVisible && !submitInFlight) unseenOutcome = null;
     outcomeVisible = false;
     $("modal-backdrop").classList.remove("open");
     $("modal-backdrop").setAttribute("aria-hidden", "true");
@@ -327,13 +337,17 @@
       return;
     }
 
-    if (submitInFlight) return;
+    if (submitInFlight) {
+      setSubmitting(true);
+      setFormStatus(otherSendMessage(), "loading");
+      return;
+    }
 
     var sentMode = modalMode;
     var sentValues = values;
     submitInFlight = true;
     pendingMode = sentMode;
-    unseenOutcome = null;
+    storedOutcomes[sentMode] = null;
     outcomeVisible = false;
     setSubmitting(true);
     setFormStatus("Sending your request…", "loading");
@@ -384,7 +398,12 @@
           presentOutcome(outcome);
           return;
         }
-        unseenOutcome = outcome;
+        storedOutcomes[sentMode] = outcome;
+        if ($("modal-backdrop").classList.contains("open") && !$("modal-success").hidden) return;
+        if ($("modal-backdrop").classList.contains("open")) {
+          setSubmitting(false);
+          setFormStatus("", "");
+        }
       });
   }
 
