@@ -958,8 +958,7 @@ th {
 .modal {
   width: min(640px, 100%);
   max-height: 90dvh;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   background: var(--card);
@@ -998,18 +997,34 @@ th {
   color: var(--muted);
 }
 
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.modal-form[hidden] {
+  display: none;
+}
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 0;
-  overflow: visible;
-  padding: 8px 18px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 18px 12px;
   min-height: 0;
+  flex: 1 1 auto;
 }
 
-.form-grid[hidden] {
-  display: none;
+.form-footer {
+  flex: 0 0 auto;
+  padding: 8px 18px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
 }
 
 .modal-success {
@@ -1037,8 +1052,6 @@ th {
 }
 
 .form-grid .full,
-.form-grid .form-actions,
-.form-grid .status-live,
 .form-grid .hp {
   grid-column: 1 / -1;
 }
@@ -1071,10 +1084,6 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  position: sticky;
-  bottom: 0;
-  padding-top: 8px;
-  background: linear-gradient(180deg, rgba(255, 252, 247, 0), var(--card) 28%);
 }
 
 .form-actions .btn {
@@ -1084,7 +1093,7 @@ textarea {
 
 .status-live {
   min-height: 1.2em;
-  margin: 8px 0 0;
+  margin: 6px 0 8px;
   color: var(--ok);
   font-size: 0.9rem;
 }
@@ -1198,6 +1207,7 @@ textarea {
   .modal {
     width: 100%;
     max-height: 90dvh;
+    overflow: hidden;
     border-radius: 16px;
   }
 
@@ -1217,7 +1227,11 @@ textarea {
 
   .form-grid {
     gap: 8px;
-    padding: 6px 14px 14px;
+    padding: 6px 14px 10px;
+  }
+
+  .form-footer {
+    padding: 8px 14px 12px;
   }
 
   .form-grid label {

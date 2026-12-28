@@ -225,7 +225,8 @@
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    $("intake-form").scrollTop = 0;
+    var fields = $("intake-form").querySelector(".form-grid");
+    if (fields) fields.scrollTop = 0;
     $("modal-backdrop").scrollTop = 0;
     $("intake-name").focus({ preventScroll: true });
   }

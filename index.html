@@ -487,44 +487,48 @@
         <h2 id="modal-title">Free 20-COA Risk Check</h2>
         <p class="muted modal-lede" id="modal-lede"></p>
       </div>
-      <form class="form-grid" id="intake-form">
-        <input type="hidden" id="field-intent" value="Free 20-COA Risk Check">
-        <label class="hp">Company website<input id="intake-website" type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        <label>Full name
-          <input id="intake-name" name="name" autocomplete="name" required>
-        </label>
-        <label>Role
-          <input id="intake-role" name="role" autocomplete="organization-title" placeholder="Export manager, QC, packhouse GM">
-        </label>
-        <label>Packhouse or export desk
-          <input id="intake-org" name="org" autocomplete="organization" required>
-        </label>
-        <label>Work email
-          <input id="intake-email" name="email" type="email" autocomplete="email" required>
-        </label>
-        <label>Phone
-          <input id="intake-phone" name="phone" type="tel" autocomplete="tel">
-        </label>
-        <label>Primary commodity
-          <select id="intake-commodity" name="commodity">
-            <option>Citrus</option>
-            <option>Table grapes</option>
-            <option>Pome fruit</option>
-            <option>Stone fruit</option>
-            <option>Mixed export desk</option>
-          </select>
-        </label>
-        <label class="full">Target markets and retailers
-          <input id="intake-markets" name="markets" placeholder="EU, GB, Aldi, Tesco, UAE">
-        </label>
-        <label class="full">Notes
-          <textarea id="intake-notes" name="notes" placeholder="Paltrack in use, labs, number of PUCs, COA count"></textarea>
-        </label>
-        <p class="modal-legal full">Submits directly to hello@korsen.co.za. File handling follows the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
-        <div class="form-actions full">
-          <button class="btn btn-primary" id="intake-submit" type="submit">Submit request</button>
+      <form class="modal-form" id="intake-form">
+        <div class="form-grid">
+          <input type="hidden" id="field-intent" value="Free 20-COA Risk Check">
+          <label class="hp">Company website<input id="intake-website" type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <label>Full name
+            <input id="intake-name" name="name" autocomplete="name" required>
+          </label>
+          <label>Role
+            <input id="intake-role" name="role" autocomplete="organization-title" placeholder="Export manager, QC, packhouse GM">
+          </label>
+          <label>Packhouse or export desk
+            <input id="intake-org" name="org" autocomplete="organization" required>
+          </label>
+          <label>Work email
+            <input id="intake-email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Phone
+            <input id="intake-phone" name="phone" type="tel" autocomplete="tel">
+          </label>
+          <label>Primary commodity
+            <select id="intake-commodity" name="commodity">
+              <option>Citrus</option>
+              <option>Table grapes</option>
+              <option>Pome fruit</option>
+              <option>Stone fruit</option>
+              <option>Mixed export desk</option>
+            </select>
+          </label>
+          <label class="full">Target markets and retailers
+            <input id="intake-markets" name="markets" placeholder="EU, GB, Aldi, Tesco, UAE">
+          </label>
+          <label class="full">Notes
+            <textarea id="intake-notes" name="notes" placeholder="Paltrack in use, labs, number of PUCs, COA count"></textarea>
+          </label>
         </div>
-        <p class="status-live" id="form-status" role="status" aria-live="polite"></p>
+        <div class="form-footer">
+          <p class="modal-legal">Submits directly to hello@korsen.co.za. File handling follows the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+          <p class="status-live" id="form-status" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" id="intake-submit" type="submit">Submit request</button>
+          </div>
+        </div>
       </form>
       <div class="modal-success" id="modal-success" hidden>
         <p class="modal-success-title">Request sent</p>
