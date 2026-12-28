@@ -338,6 +338,7 @@
     }
 
     if (submitInFlight) {
+      outcomeVisible = false;
       setSubmitting(true);
       setFormStatus(otherSendMessage(), "loading");
       return;
