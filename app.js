@@ -104,7 +104,9 @@
   var modalMode = "risk";
   var lastFocus = null;
   var submitInFlight = false;
+  var pendingMode = null;
   var unseenOutcome = null;
+  var outcomeVisible = false;
   var PILOT_NOTES =
     "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
 
@@ -220,7 +222,24 @@
     $("modal-success").hidden = !show;
   }
 
+  function restoreValues(values) {
+    $("field-intent").value = values.intent;
+    $("intake-name").value = values.name;
+    $("intake-role").value = values.role;
+    $("intake-org").value = values.org;
+    $("intake-email").value = values.email;
+    $("intake-phone").value = values.phone;
+    $("intake-commodity").value = values.commodity;
+    $("intake-markets").value = values.markets;
+    $("intake-notes").value = values.notes;
+    $("intake-hp").value = values.hp || "";
+  }
+
   function presentOutcome(outcome) {
+    $("intake-form").reset();
+    setModalCopy(outcome.mode);
+    if (outcome.values) restoreValues(outcome.values);
+    outcomeVisible = true;
     if (outcome.ok) {
       setFormStatus("", "");
       showSuccess(true);
@@ -230,34 +249,44 @@
     showSuccess(false);
     setSubmitting(false);
     setFormStatus(outcome.error, "error");
+    $("intake-name").focus({ preventScroll: true });
   }
 
   function openModal(mode) {
+    var requested = mode === "pilot" ? "pilot" : "risk";
     lastFocus = document.activeElement;
-    $("intake-form").reset();
-    setModalCopy(mode);
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     var fields = $("intake-form").querySelector(".form-grid");
     if (fields) fields.scrollTop = 0;
     $("modal-backdrop").scrollTop = 0;
-    if (submitInFlight) {
+
+    if (submitInFlight && pendingMode === requested) {
+      $("intake-form").reset();
+      setModalCopy(requested);
       setSubmitting(true);
       setFormStatus("Finishing the previous send…", "loading");
+      $("modal-close").focus({ preventScroll: true });
       return;
     }
-    if (unseenOutcome) {
+
+    if (unseenOutcome && unseenOutcome.mode === requested) {
       var outcome = unseenOutcome;
       unseenOutcome = null;
       presentOutcome(outcome);
       return;
     }
+
+    $("intake-form").reset();
+    setModalCopy(requested);
+    outcomeVisible = false;
     $("intake-name").focus({ preventScroll: true });
   }
 
   function closeModal() {
-    if (!submitInFlight) unseenOutcome = null;
+    if (outcomeVisible && !submitInFlight) unseenOutcome = null;
+    outcomeVisible = false;
     $("modal-backdrop").classList.remove("open");
     $("modal-backdrop").setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -300,8 +329,12 @@
 
     if (submitInFlight) return;
 
+    var sentMode = modalMode;
+    var sentValues = values;
     submitInFlight = true;
+    pendingMode = sentMode;
     unseenOutcome = null;
+    outcomeVisible = false;
     setSubmitting(true);
     setFormStatus("Sending your request…", "loading");
 
@@ -341,8 +374,13 @@
         };
       })
       .then(function (outcome) {
+        outcome.mode = sentMode;
+        outcome.values = sentValues;
         submitInFlight = false;
-        if ($("modal-backdrop").classList.contains("open")) {
+        pendingMode = null;
+        var sameOpenModal =
+          $("modal-backdrop").classList.contains("open") && modalMode === sentMode;
+        if (sameOpenModal) {
           presentOutcome(outcome);
           return;
         }
