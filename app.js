@@ -399,11 +399,9 @@
           return;
         }
         storedOutcomes[sentMode] = outcome;
-        if ($("modal-backdrop").classList.contains("open") && !$("modal-success").hidden) return;
-        if ($("modal-backdrop").classList.contains("open")) {
-          setSubmitting(false);
-          setFormStatus("", "");
-        }
+        if (!$("modal-backdrop").classList.contains("open") || outcomeVisible) return;
+        setSubmitting(false);
+        setFormStatus("", "");
       });
   }
 
