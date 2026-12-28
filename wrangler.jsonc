@@ -1,0 +1,12 @@
+{
+  // Pages project `korsen`. Used for local `wrangler pages dev` and to declare
+  // the MAILER service binding. Do not upload worker/ with the static site.
+  "name": "korsen",
+  "compatibility_date": "2026-12-28",
+  "services": [
+    {
+      "binding": "MAILER",
+      "service": "korsen-risk-check-mailer"
+    }
+  ]
+}

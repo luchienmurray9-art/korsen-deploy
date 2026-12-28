@@ -940,9 +940,15 @@ th {
   display: none;
   align-items: flex-start;
   justify-content: center;
-  padding: 32px 16px;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
   overflow: auto;
+  overscroll-behavior: contain;
   z-index: 60;
+  min-height: 100dvh;
 }
 
 .modal-backdrop.open {
@@ -951,7 +957,7 @@ th {
 
 .modal {
   width: min(640px, 100%);
-  max-height: calc(100vh - 48px);
+  max-height: 90dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -962,26 +968,44 @@ th {
 }
 
 .modal h2 {
-  margin: 0 0 8px;
+  margin: 0 36px 8px 0;
   font-family: Fraunces, Georgia, serif;
   font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .modal-head {
-  position: relative;
+  position: sticky;
+  top: 0;
   flex: 0 0 auto;
   background: var(--card);
   z-index: 1;
-  padding: 22px 22px 8px;
+  padding: 18px 18px 8px;
 }
 
 .modal-close {
-  float: right;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
   border: 0;
   background: transparent;
-  font-size: 1.4rem;
+  font-size: 1.6rem;
+  line-height: 1;
   cursor: pointer;
   color: var(--muted);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.modal-form[hidden] {
+  display: none;
 }
 
 .form-grid {
@@ -989,14 +1013,45 @@ th {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 0;
-  overflow: auto;
-  padding: 8px 22px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 18px 12px;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.form-footer {
+  flex: 0 0 auto;
+  padding: 8px 18px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.modal-success {
+  padding: 8px 18px 22px;
+}
+
+.modal-success[hidden] {
+  display: none;
+}
+
+.modal-success-title {
+  margin: 0 0 8px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--botanical-deep);
+}
+
+.modal-success p {
+  margin: 0 0 16px;
+  color: var(--slate);
+}
+
+.modal-success .btn {
+  width: 100%;
 }
 
 .form-grid .full,
-.form-grid .form-actions,
-.form-grid .status-live,
-.form-grid .brief-box,
 .form-grid .hp {
   grid-column: 1 / -1;
 }
@@ -1033,32 +1088,22 @@ textarea {
 
 .form-actions .btn {
   flex: 1 1 auto;
-}
-
-.brief-box {
-  display: none;
-  margin-top: 12px;
-  background: var(--paper-2);
-  border-radius: 12px;
-  padding: 12px;
-}
-
-.brief-box.show {
-  display: block;
-}
-
-.brief-box pre {
-  white-space: pre-wrap;
-  margin: 0 0 10px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.8rem;
+  min-height: 44px;
 }
 
 .status-live {
   min-height: 1.2em;
-  margin: 8px 0 0;
+  margin: 6px 0 8px;
   color: var(--ok);
   font-size: 0.9rem;
+}
+
+.status-live.is-error {
+  color: var(--alert);
+}
+
+.status-live.is-loading {
+  color: var(--muted);
 }
 
 .hp {
@@ -1148,6 +1193,68 @@ textarea {
   .roi-grid,
   .trust-grid {
     grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding:
+      max(8px, env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    align-items: flex-start;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: 90dvh;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .modal h2 {
+    font-size: 1.28rem;
+  }
+
+  .modal-head {
+    padding: 14px 14px 6px;
+  }
+
+  .modal-lede,
+  .modal .muted {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .form-grid {
+    gap: 8px;
+    padding: 6px 14px 10px;
+  }
+
+  .form-footer {
+    padding: 8px 14px 12px;
+  }
+
+  .form-grid label {
+    gap: 4px;
+    font-size: 0.84rem;
+  }
+
+  .form-grid input,
+  .form-grid select,
+  .form-grid textarea {
+    padding: 8px 10px;
+  }
+
+  .form-grid textarea {
+    min-height: 64px;
+  }
+
+  .modal-legal {
+    font-size: 0.8rem;
+  }
+
+  .modal-success {
+    padding: 6px 14px 16px;
   }
 
   .legal-page .header-inner {

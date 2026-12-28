@@ -103,6 +103,10 @@
   var currentLot = "grapefruit";
   var modalMode = "risk";
   var lastFocus = null;
+  var submitInFlight = false;
+  var pendingMode = null;
+  var storedOutcomes = { risk: null, pilot: null };
+  var outcomeVisible = false;
   var PILOT_NOTES =
     "Requesting the 60-Day Founding Pilot (R25,000 once-off for 60 days). Scope: 1 packhouse, up to 10 grower PUCs, up to 30 lots. Please confirm start date and the Day-45 Rands Protected ROI Scorecard.";
 
@@ -181,8 +185,8 @@
       ? "R25K 60-Day Founding Pilot"
       : "Free 20-COA Risk Check";
     $("modal-lede").textContent = pilot
-      ? "The R25,000 once-off founding pilot covers 1 packhouse, up to 10 grower PUCs, and up to 30 lots for 60 days. The pilot fee is 100% credited toward an annual subscription upon conversion within 60 days. Setup includes sample COA calibration and rule verification before operational use. This form prepares an email — nothing is stored on this site."
-      : "Send 20 recent ISO 17025 COAs after this brief. The Free 20-COA Risk Check screens current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, then returns a risk matrix and a 1-page ZAR exposure summary within 24 hours. This form prepares an email — nothing is stored on this site.";
+      ? "The R25,000 once-off founding pilot covers 1 packhouse, up to 10 grower PUCs, and up to 30 lots for 60 days. The pilot fee is 100% credited toward an annual subscription upon conversion within 60 days. Setup includes sample COA calibration and rule verification before operational use. Submits directly to hello@korsen.co.za."
+      : "Send 20 recent ISO 17025 COAs after this brief. The Free 20-COA Risk Check screens current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, then returns a risk matrix and a 1-page ZAR exposure summary within 24 hours. Submits directly to hello@korsen.co.za.";
     $("field-intent").value = pilot ? "R25K 60-Day Founding Pilot" : "Free 20-COA Risk Check";
     $("intake-role").placeholder = pilot
       ? "MD, CFO, export manager, packhouse GM"
@@ -191,22 +195,108 @@
       ? "Packhouse code, PUC count, labs, Paltrack in use, preferred start date"
       : "Paltrack in use, labs, number of PUCs, COA count";
     $("intake-notes").value = pilot ? PILOT_NOTES : "";
-    $("brief-box").classList.remove("show");
-    $("form-status").textContent = "";
+    $("modal-success-copy").textContent = pilot
+      ? "Your pilot request was submitted directly to hello@korsen.co.za. We will follow up from that inbox."
+      : "Your brief was submitted directly to hello@korsen.co.za. After this, email 20 recent ISO 17025 COAs to the same inbox.";
+    setFormStatus("", "");
+    setSubmitting(false);
+    showSuccess(false);
+  }
+
+  function setFormStatus(message, kind) {
+    var status = $("form-status");
+    status.textContent = message;
+    status.classList.toggle("is-error", kind === "error");
+    status.classList.toggle("is-loading", kind === "loading");
+  }
+
+  function setSubmitting(isSubmitting) {
+    var button = $("intake-submit");
+    button.disabled = isSubmitting;
+    button.textContent = isSubmitting ? "Sending…" : "Submit request";
+    $("intake-form").setAttribute("aria-busy", isSubmitting ? "true" : "false");
+  }
+
+  function showSuccess(show) {
+    $("intake-form").hidden = show;
+    $("modal-success").hidden = !show;
+  }
+
+  function restoreValues(values) {
+    $("field-intent").value = values.intent;
+    $("intake-name").value = values.name;
+    $("intake-role").value = values.role;
+    $("intake-org").value = values.org;
+    $("intake-email").value = values.email;
+    $("intake-phone").value = values.phone;
+    $("intake-commodity").value = values.commodity;
+    $("intake-markets").value = values.markets;
+    $("intake-notes").value = values.notes;
+    $("intake-hp").value = values.hp || "";
+  }
+
+  function presentOutcome(outcome) {
+    $("intake-form").reset();
+    setModalCopy(outcome.mode);
+    if (outcome.values) restoreValues(outcome.values);
+    outcomeVisible = true;
+    if (outcome.ok) {
+      setFormStatus("", "");
+      showSuccess(true);
+      $("modal-success-close").focus({ preventScroll: true });
+      return;
+    }
+    showSuccess(false);
+    setSubmitting(false);
+    setFormStatus(outcome.error, "error");
+    $("intake-name").focus({ preventScroll: true });
+  }
+
+  function otherSendMessage() {
+    var label = pendingMode === "pilot" ? "founding pilot" : "Free 20-COA Risk Check";
+    return "The " + label + " request is still sending. You can submit this one when it finishes.";
   }
 
   function openModal(mode) {
+    var requested = mode === "pilot" ? "pilot" : "risk";
     lastFocus = document.activeElement;
-    $("intake-form").reset();
-    setModalCopy(mode);
     $("modal-backdrop").classList.add("open");
     $("modal-backdrop").setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    $("intake-form").scrollTop = 0;
+    var fields = $("intake-form").querySelector(".form-grid");
+    if (fields) fields.scrollTop = 0;
+    $("modal-backdrop").scrollTop = 0;
+
+    if (submitInFlight && pendingMode === requested) {
+      $("intake-form").reset();
+      setModalCopy(requested);
+      setSubmitting(true);
+      setFormStatus("Finishing the previous send…", "loading");
+      $("modal-close").focus({ preventScroll: true });
+      return;
+    }
+
+    if (storedOutcomes[requested]) {
+      var outcome = storedOutcomes[requested];
+      storedOutcomes[requested] = null;
+      presentOutcome(outcome);
+      return;
+    }
+
+    $("intake-form").reset();
+    setModalCopy(requested);
+    outcomeVisible = false;
+    if (submitInFlight) {
+      setSubmitting(true);
+      setFormStatus(otherSendMessage(), "loading");
+      $("modal-close").focus({ preventScroll: true });
+      return;
+    }
     $("intake-name").focus({ preventScroll: true });
   }
 
   function closeModal() {
+    outcomeVisible = false;
     $("modal-backdrop").classList.remove("open");
     $("modal-backdrop").setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -224,7 +314,8 @@
       commodity: $("intake-commodity").value,
       markets: $("intake-markets").value.trim(),
       notes: $("intake-notes").value.trim(),
-      lot: LOTS[currentLot].tab
+      lot: LOTS[currentLot].tab,
+      hp: $("intake-hp").value.trim()
     };
   }
 
@@ -238,70 +329,81 @@
     return "";
   }
 
-  function buildBrief(values) {
-    return [
-      "ResidueGate intake — " + values.intent,
-      "",
-      "Name: " + values.name,
-      "Role: " + (values.role || "—"),
-      "Packhouse / export desk: " + values.org,
-      "Email: " + values.email,
-      "Phone: " + (values.phone || "—"),
-      "Commodity: " + values.commodity,
-      "Target markets / retailers: " + (values.markets || "—"),
-      "Sample lot viewed: " + values.lot,
-      "Notes: " + (values.notes || "—"),
-      "",
-      modalMode === "pilot"
-        ? "Please start the ResidueGate R25K 60-Day Founding Pilot (R25,000 once-off, 100% credited on conversion within 60 days) and schedule the Day-45 Rands Protected ROI Scorecard."
-        : "Please run the Free 20-COA Risk Check on 20 recent COAs (24-hour turnaround) against current EU/UK MRLs, 2027 EU rule changes where applicable, and contracted retailer caps, and return a 1-page ZAR exposure summary."
-    ].join("\n");
-  }
-
-  function prepareBrief() {
+  function submitIntake() {
     var values = formValues();
     var error = validate(values);
     if (error) {
-      $("form-status").textContent = error;
-      $("form-status").style.color = "#9a3b24";
-      return null;
+      setFormStatus(error, "error");
+      return;
     }
-    var brief = buildBrief(values);
-    $("brief-text").textContent = brief;
-    $("brief-box").classList.add("show");
-    $("form-status").style.color = "";
-    $("form-status").textContent = "Brief ready. Open your email client or copy the brief.";
-    return { values: values, brief: brief };
-  }
 
-  function openMail() {
-    var prepared = prepareBrief();
-    if (!prepared) return;
-    var subject = encodeURIComponent(
-      modalMode === "pilot"
-        ? "ResidueGate R25K 60-Day Founding Pilot Request"
-        : "ResidueGate — Free 20-COA Risk Check — " + prepared.values.org
-    );
-    var body = encodeURIComponent(prepared.brief);
-    window.location.href = "mailto:" + CONTACT + "?subject=" + subject + "&body=" + body;
-  }
+    if (submitInFlight) {
+      outcomeVisible = false;
+      setSubmitting(true);
+      setFormStatus(otherSendMessage(), "loading");
+      return;
+    }
 
-  function copyBrief() {
-    var prepared = prepareBrief();
-    if (!prepared) return;
-    var text = "To: " + CONTACT + "\n\n" + prepared.brief;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () {
-          $("form-status").textContent = "Brief copied. Paste it into email to " + CONTACT + ".";
-        },
-        function () {
-          $("form-status").textContent = "Copy failed. Select the brief text and copy manually.";
+    var sentMode = modalMode;
+    var sentValues = values;
+    submitInFlight = true;
+    pendingMode = sentMode;
+    storedOutcomes[sentMode] = null;
+    outcomeVisible = false;
+    setSubmitting(true);
+    setFormStatus("Sending your request…", "loading");
+
+    fetch("/api/risk-check", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify(values)
+    })
+      .then(function (response) {
+        return response.json().then(
+          function (body) {
+            return { response: response, body: body };
+          },
+          function () {
+            return { response: response, body: null };
+          }
+        );
+      })
+      .then(function (result) {
+        if (result.response.ok && result.body && result.body.ok === true) {
+          return { ok: true };
         }
-      );
-    } else {
-      $("form-status").textContent = "Select the brief text and copy it into email to " + CONTACT + ".";
-    }
+        return {
+          ok: false,
+          error:
+            (result.body && result.body.error) ||
+            "Could not send your request. Please try again or email " + CONTACT + "."
+        };
+      })
+      .catch(function () {
+        return {
+          ok: false,
+          error: "Could not send your request. Please try again or email " + CONTACT + "."
+        };
+      })
+      .then(function (outcome) {
+        outcome.mode = sentMode;
+        outcome.values = sentValues;
+        submitInFlight = false;
+        pendingMode = null;
+        var sameOpenModal =
+          $("modal-backdrop").classList.contains("open") && modalMode === sentMode;
+        if (sameOpenModal) {
+          presentOutcome(outcome);
+          return;
+        }
+        storedOutcomes[sentMode] = outcome;
+        if (!$("modal-backdrop").classList.contains("open") || outcomeVisible) return;
+        setSubmitting(false);
+        setFormStatus("", "");
+      });
   }
 
   document.querySelectorAll(".lot-tab").forEach(function (btn) {
@@ -328,6 +430,7 @@
   });
 
   $("modal-close").addEventListener("click", closeModal);
+  $("modal-success-close").addEventListener("click", closeModal);
   $("modal-backdrop").addEventListener("click", function (event) {
     if (event.target === $("modal-backdrop")) closeModal();
   });
@@ -341,11 +444,8 @@
 
   $("intake-form").addEventListener("submit", function (event) {
     event.preventDefault();
-    openMail();
+    submitIntake();
   });
-
-  $("copy-brief").addEventListener("click", copyBrief);
-  $("prepare-brief").addEventListener("click", prepareBrief);
 
   renderLot("grapefruit");
 })();
